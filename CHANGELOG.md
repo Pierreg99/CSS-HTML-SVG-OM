@@ -11,3 +11,7 @@ Flexbox clusters, container queries, logical spacing, glass and neon effects, SV
 ## Next engineering candidate
 
 Website builder with component reordering and named local projects, bounded timeline, validated vector/token/project exchange, standalone HTML/CSS export, path transforms, reverse and segment deletion, dedicated integration tests and 100-phase evidence ledger. CI pending at authoring.
+
+## Project workflow upgrade
+
+Native details and quote components, column spans, duplication, 32-step in-memory history, previous local revision, design packs, vector mirror/centering and eased timeline playback. Added 100 individual source tests and scoped functional assertions; exact candidate CI pending.

@@ -82,3 +82,11 @@ Compose landing pages, portfolios and product pages with five safe component typ
 DE: Websites visuell komponieren, Komponenten verschieben, Projekte lokal speichern, Vektoren und Design-Tokens importieren, Keyframes bearbeiten und eigenständige HTML-Dateien exportieren. Keine externen Dienste erforderlich. Lokaler Speicher ist browsergebunden; JSON-Backups sichern.
 
 [Practical DE/EN lesson](masterclass/project-animation.md) · [100-phase evidence v6](.cryo/missions/phase-audit-v6.md) · [Project tests](tests/project.test.mjs). No new CI result is asserted until it is observed.
+
+## Project Studio — advanced workflow / Erweiterter Workflow
+
+[![Project Studio](assets/banners/project-studio.svg)](studio/project.html)
+
+Seven component types including native details and quotes, responsive column spans, duplicate components, bounded undo/redo, previous saved revision recovery, portable design packs, eased timeline playback with pause and reduced-motion protection, and path mirroring/centering. Design packs exchange validated tokens and path documents without overwriting page content. [Workshop DE/EN](masterclass/project-upgrade.md) · [100-phase ledger v7](.cryo/missions/phase-audit-v7.md).
+
+DE: Sieben Komponententypen, Spaltenbreite, Duplizieren, Undo/Redo, vorherige lokale Speicherrevision, Design-Pakete, Easing und Wiedergabesteuerung sowie Spiegeln und Zentrieren von Pfaden. Die Einzelprüfung unterscheidet Quellcode, historische Testnachweise und neue ausstehende Prüfungen.

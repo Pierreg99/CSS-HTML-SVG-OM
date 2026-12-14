@@ -36,3 +36,5 @@ Führe die Tests aus und prüfe Fokusreihenfolge, Layout bei 320 Pixeln, reduzie
 ## Website- und Animationswerkstatt
 
 [Praxislektion DE/EN](../../masterclass/project-animation.md) — Projektbibliothek, Drag-and-drop, Keyframes, Vektor- und Token-Import.
+
+[Erweiterte Projektwerkstatt DE/EN](../../masterclass/project-upgrade.md) — undo/redo, revision recovery, design packs, vector tools and animation easing.

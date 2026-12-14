@@ -114,7 +114,27 @@ try{
    await page.locator('#tokens').fill(JSON.stringify({background:'#071525',surface:'#142b40',accent:'#48dcff',text:'#edf7ff',radius:22,space:16,fontSize:16}));await page.locator('#import-tokens').click();assert.match(await page.locator('#project-json').inputValue(),/"radius": 22/);
    const projectJSON=await page.locator('#project-json').inputValue();await page.locator('#project-json').fill('{"version":99}');await page.locator('#import-project').click();assert.match(await page.locator('#status').textContent(),/Invalid project/);await page.locator('#project-json').fill(projectJSON);
    for(const width of [320,768,1280]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'project overflow '+width);}
+   await page.locator('#kind').selectOption('details');await page.locator('#add').click();
+   await page.locator('#block-span').fill('2');await page.locator('#block-span').press('Tab');
+   assert.equal(await page.frameLocator('#preview-frame').locator('details').count(),1);
+   await page.locator('#duplicate-block').click();assert.equal(await page.locator('#blocks li').count(),6);
+   await page.locator('#undo-project').click();assert.equal(await page.locator('#blocks li').count(),5);
+   await page.locator('#redo-project').click();assert.equal(await page.locator('#blocks li').count(),6);
+   await page.locator('#easing').selectOption('ease-in');assert.match(await page.locator('#project-json').inputValue(),/"easing": "ease-in"/);
+   await page.locator('#play-timeline').click();assert.match(await page.locator('#status').textContent(),/Reduced motion/);
+   await page.locator('#save-name').fill('CI project');await page.locator('#save').click();
+   await page.locator('#restore').click();assert.equal(await page.locator('#blocks li').count(),4);
+   const pack=JSON.parse(await page.locator('#design-pack').inputValue());pack.tokens.radius=18;
+   await page.locator('#design-pack').fill(JSON.stringify(pack));await page.locator('#import-pack').click();
+   assert.match(await page.locator('#project-json').inputValue(),/"radius": 18/);
+   const packDownload=page.waitForEvent('download');await page.locator('#export-pack').click();assert.equal((await packDownload).suggestedFilename(),'cryo-design-pack.json');
+   await page.locator('#design-pack').fill('{"version":99}');await page.locator('#import-pack').click();assert.match(await page.locator('#status').textContent(),/Unsupported design pack/);
+   await page.locator('#undo-project').click();
    item.audits.project=await audit(page);await capture(page,name+'-project');
+   await page.goto(root+'/studio/path-studio.html');await page.locator('#mirror-x').click();
+   assert.match(await page.locator('#source').inputValue(),/M 300 100/);
+   await page.locator('#center-y').click();assert.match(await page.locator('#bounds').textContent(),/Control-point bounds/);
+   await page.locator('#undo').click();
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
    item.status='passed';
