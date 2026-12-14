@@ -28,3 +28,7 @@ Run the tests and check focus order, 320px layout, reduced motion and keyboard o
 
 [Advanced CSS and SVG demo](../../studio/advanced.html) · [Component contracts](../component-contracts.md) · [Release evidence](../release-evidence.md). Local browser checks: `npm install --no-save --package-lock=false playwright@1.58.2`, `npx playwright install`, `node tests/browser.mjs`. Screenshots are not yet historical baselines.
 
+
+## Advanced studios
+
+[Path Studio](../../studio/path-studio.html) · [Design Token Studio](../../studio/token-studio.html) · [DE/EN Masterclass](../../masterclass/path-token.md)

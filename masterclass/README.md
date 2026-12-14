@@ -200,3 +200,5 @@ A keyboard-operable responsive page with semantic headings, custom tokens, a lab
 [Vector composition / Vektorkomposition](vector-composition.md) — practical layer editing, JSON and SVG export.
 
 [Curve and layout engineering / Kurven- und Layoutentwicklung](bezier-layout.md) — cubic geometry, responsive CSS and native widgets.
+
+[Multi-segment paths and design tokens / Mehrsegmentpfade und Design-Tokens](path-token.md) — layered geometry, theme contracts, local export.
