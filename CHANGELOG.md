@@ -27,3 +27,7 @@ Explicit button foreground/background, focus and disabled styling for WebKit con
 ## v8 integration verification
 
 Observed previous candidate: 165 passing tests and all three browser engines including automated accessibility gate. New reversible path separation, moved-node selection preservation, downloaded ZIP content and CRC checks, concurrent IndexedDB writes, timeline sampling and four named browser phase checks; new CI pending.
+
+## v8 cross-browser recovery
+
+Observed 166 passing tests and four new phase receipts across three engines; Firefox drag/drop blocked full acceptance. Candidate introduces dedicated drag grips, page duplication and reverse path joining, two unit tests and four named browser checks. New CI pending.

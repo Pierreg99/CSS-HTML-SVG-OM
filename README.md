@@ -116,3 +116,11 @@ DE: Seiten umbenennen oder entfernen; Animationsreferenzen werden angepasst, die
 Baseline 7d93cfa: 165 passing tests, 63 distinct phase-tagged functional assertions, all three browsers and automated accessibility gate passed. New candidate adds reversible splitting of a path at an interior anchor, drag-and-drop selection preservation and stronger browser tests for actual archive contents, IndexedDB concurrency and timeline sampling. [Evidence ledger](.cryo/missions/phase-audit-v8-verified.md) · [Workshop DE/EN](masterclass/workspace-v8.md). New CI pending at authoring.
 
 DE: Verifizierter Ausgangsstand mit 165 Tests und 63 begrenzten funktionalen Phasennachweisen. Neue Pfadtrennung, Drag-and-drop-Auswahl, ZIP-Inhaltsprüfung, parallele IndexedDB-Schreibvorgänge und Timeline-Prüfung. Neue CI-Abnahme getrennt vom historischen Nachweis.
+
+### Workspace v8 — cross-browser recovery
+
+[![Workspace v8](assets/banners/workspace-v8.svg)](studio/workspace.html)
+
+Observed 0563a218: 166 tests passed; four new phase checks passed across three engines; Chromium/WebKit integration passed, Firefox drag/drop timed out. Recovery candidate separates drag grips from selection buttons, adds page duplication and reverse-oriented path joining. [Evidence ledger](.cryo/missions/phase-audit-v8-recovery.md) · [Workshop DE/EN](masterclass/workspace-v8.md). New CI pending.
+
+DE: Separater Ziehgriff, Seitenduplikation mit Animationsspuren und Verbinden gegenläufiger Pfade. Firefox-Abnahme des neuen Stands ausstehend; der ursprüngliche Fehler bleibt dokumentiert.

@@ -56,3 +56,5 @@ export function scrubHTML(w,slug,ms){const v=validateWorkspace(w),s=sampleTracks
 
 export function renamePage(w,slug,nextSlug,title){const v=validateWorkspace(w),p=pageOf(v,slug);if(slug==='index'&&nextSlug!=='index')throw new Error('Home slug is reserved');p.slug=id(nextSlug);p.title=txt(title);for(const t of v.tracks)if(t.page===slug)t.page=p.slug;return validateWorkspace(v);}
 export function removePage(w,slug){const v=validateWorkspace(w);pageOf(v,slug);if(slug==='index')throw new Error('Home page cannot be removed');v.pages=v.pages.filter(p=>p.slug!==slug);v.tracks=v.tracks.filter(t=>t.page!==slug);return validateWorkspace(v);}
+
+export function duplicatePage(w,slug,nextSlug,title){const v=validateWorkspace(w),p=pageOf(v,slug),copy=id(nextSlug);v.pages.push({slug:copy,title:txt(title),nodes:p.nodes.map(n=>({...n}))});v.tracks.push(...v.tracks.filter(t=>t.page===slug).map(t=>({...t,page:copy})));return validateWorkspace(v);}
