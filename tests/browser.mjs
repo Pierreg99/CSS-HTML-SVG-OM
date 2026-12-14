@@ -94,6 +94,27 @@ try{
    await page.locator('#preset').selectOption('cryo');
    item.audits.tokens=await audit(page);await capture(page,name+'-tokens');
    for(const surface of ['path-studio.html','token-studio.html']){await page.goto(root+'/studio/'+surface);await page.setViewportSize({width:320,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,surface+' overflow');await page.setViewportSize({width:1280,height:900});}
+   await page.goto(root+'/studio/path-studio.html');
+   await page.locator('#scale').fill('0.5');await page.locator('#transform').click();assert.match(await page.locator('#source').inputValue(),/M 90 100/);
+   await page.locator('#reverse').click();assert.match(await page.locator('#source').inputValue(),/M 230 100/);
+   await page.locator('#delete-segment').click();assert.equal((await page.locator('#source').inputValue()).match(/ C /g).length,1);
+   await page.goto(root+'/studio/project.html');
+   await page.locator('#title').fill('Astra website');await page.locator('#title').press('Tab');
+   await page.locator('#kind').selectOption('vector');await page.locator('#add').click();assert.equal(await page.locator('#blocks li').count(),4);
+   await page.frameLocator('#preview-frame').locator('h1').waitFor();
+   assert.equal(await page.frameLocator('#preview-frame').locator('h1').textContent(),'Astra website');
+   await page.locator('#up').click();assert.match(await page.locator('#blocks li').nth(2).textContent(),/vector/);
+   await page.locator('#add-frame').click();assert.equal(await page.locator('#frame option').count(),3);
+   await page.locator('#scrub').evaluate(e=>{e.value='50';e.dispatchEvent(new Event('input',{bubbles:true}));});
+   assert.match(await page.locator('#sample-values').textContent(),/50%/);
+   await page.locator('#save-name').fill('CI project');await page.locator('#save').click();
+   await page.reload();await page.locator('#saved').selectOption('CI project');await page.locator('#load').click();assert.equal(await page.locator('#title').inputValue(),'Astra website');
+   assert.equal(await page.locator('#blocks li').count(),4);
+   const htmlDownload=page.waitForEvent('download');await page.locator('#export-html').click();assert.equal((await htmlDownload).suggestedFilename(),'cryo-website.html');
+   await page.locator('#tokens').fill(JSON.stringify({background:'#071525',surface:'#142b40',accent:'#48dcff',text:'#edf7ff',radius:22,space:16,fontSize:16}));await page.locator('#import-tokens').click();assert.match(await page.locator('#project-json').inputValue(),/"radius": 22/);
+   const projectJSON=await page.locator('#project-json').inputValue();await page.locator('#project-json').fill('{"version":99}');await page.locator('#import-project').click();assert.match(await page.locator('#status').textContent(),/Invalid project/);await page.locator('#project-json').fill(projectJSON);
+   for(const width of [320,768,1280]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'project overflow '+width);}
+   item.audits.project=await audit(page);await capture(page,name+'-project');
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
    item.status='passed';

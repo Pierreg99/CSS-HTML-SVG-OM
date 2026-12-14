@@ -25,3 +25,13 @@ export function appendSegment(layer,controls){const l=validateLayer(layer);if(l.
 export function moveLayer(doc,index,delta){const d=validateDocument(doc);int(index,0,d.layers.length-1);if(delta!==1&&delta!==-1)throw new RangeError('Invalid direction');const to=int(index+delta,0,d.layers.length-1);[d.layers[index],d.layers[to]]=[d.layers[to],d.layers[index]];return d;}
 export function documentSVG(doc){const d=validateDocument(doc);return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img"><title>'+escapeXML(d.title)+'</title>'+d.layers.filter(l=>l.visible).map(l=>'<g><title>'+escapeXML(l.name)+'</title><path d="'+multiPath(l)+'" fill="none" stroke="'+l.color+'" stroke-width="'+l.width+'" stroke-linecap="round"/></g>').join('')+'</svg>';}
 export function parseDocument(text){if(typeof text!=='string'||text.length>65536)throw new RangeError('Document limit');return validateDocument(JSON.parse(text));}
+
+export function transformLayer(layer,{dx=0,dy=0,scale=1,angle=0,snap=0}={}){
+ const l=validateLayer(layer);if(l.locked)throw new Error('Layer is locked');
+ if([dx,dy,scale,angle,snap].some(n=>typeof n!=='number'||!Number.isFinite(n))||Math.abs(dx)>320||Math.abs(dy)>200||scale<.1||scale>4||Math.abs(angle)>360||snap<0||snap>50)throw new RangeError('Invalid transform');
+ const xs=l.points.map(p=>p[0]),ys=l.points.map(p=>p[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,rad=angle*Math.PI/180;
+ l.points=l.points.map(([x,y])=>{const a=(x-cx)*scale,b=(y-cy)*scale;const q=[cx+a*Math.cos(rad)-b*Math.sin(rad)+dx,cy+a*Math.sin(rad)+b*Math.cos(rad)+dy];return q.map(n=>Math.round((snap?Math.round(n/snap)*snap:n)*1000)/1000);});
+ return validateLayer(l);
+}
+export function reverseLayer(layer){const l=validateLayer(layer);if(l.locked)throw new Error('Layer is locked');l.points.reverse();return l;}
+export function deleteSegment(layer,index){const l=validateLayer(layer);if(l.locked)throw new Error('Layer is locked');const count=(l.points.length-1)/3;int(index,0,count-1);if(count===1)throw new RangeError('At least one segment required');if(index===0)l.points.splice(0,3);else l.points.splice(index*3+1,3);return validateLayer(l);}

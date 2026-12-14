@@ -32,3 +32,7 @@ Run the tests and check focus order, 320px layout, reduced motion and keyboard o
 ## Advanced studios
 
 [Path Studio](../../studio/path-studio.html) · [Design Token Studio](../../studio/token-studio.html) · [DE/EN Masterclass](../../masterclass/path-token.md)
+
+## Website & Animation workshop
+
+[Practical DE/EN lesson](../../masterclass/project-animation.md) — Project library, drag-and-drop, keyframes, vector and token imports.
