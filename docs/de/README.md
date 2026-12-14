@@ -32,3 +32,7 @@ Führe die Tests aus und prüfe Fokusreihenfolge, Layout bei 320 Pixeln, reduzie
 ## Erweiterte Studios
 
 [Path Studio](../../studio/path-studio.html) · [Design Token Studio](../../studio/token-studio.html) · [DE/EN Masterclass](../../masterclass/path-token.md)
+
+## Website- und Animationswerkstatt
+
+[Praxislektion DE/EN](../../masterclass/project-animation.md) — Projektbibliothek, Drag-and-drop, Keyframes, Vektor- und Token-Import.

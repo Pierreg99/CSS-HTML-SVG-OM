@@ -101,6 +101,8 @@ try{
    await page.goto(root+'/studio/project.html');
    await page.locator('#title').fill('Astra website');await page.locator('#title').press('Tab');
    await page.locator('#kind').selectOption('vector');await page.locator('#add').click();assert.equal(await page.locator('#blocks li').count(),4);
+   await page.frameLocator('#preview-frame').locator('h1').waitFor();
+   assert.equal(await page.frameLocator('#preview-frame').locator('h1').textContent(),'Astra website');
    await page.locator('#up').click();assert.match(await page.locator('#blocks li').nth(2).textContent(),/vector/);
    await page.locator('#add-frame').click();assert.equal(await page.locator('#frame option').count(),3);
    await page.locator('#scrub').evaluate(e=>{e.value='50';e.dispatchEvent(new Event('input',{bubbles:true}));});

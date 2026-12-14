@@ -202,3 +202,7 @@ A keyboard-operable responsive page with semantic headings, custom tokens, a lab
 [Curve and layout engineering / Kurven- und Layoutentwicklung](bezier-layout.md) — cubic geometry, responsive CSS and native widgets.
 
 [Multi-segment paths and design tokens / Mehrsegmentpfade und Design-Tokens](path-token.md) — layered geometry, theme contracts, local export.
+
+## Website & Animation workshop
+
+[Practical DE/EN lesson](project-animation.md) — Project library, drag-and-drop, keyframes, vector and token imports.

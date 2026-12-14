@@ -72,3 +72,13 @@ Open http://localhost:4173/studio/ . The CTA links above open source files, not 
 Bounded structured inputs; no arbitrary SVG/XML execution. Path Studio supports cubic chains with shared endpoints, not automatic tangent smoothing, arbitrary path parsing or boolean geometry. Token contrast is informational; manual accessibility and approved historical screenshots remain release gates. Source-target existence is not full functional acceptance of 100 phases.
 
 Begrenzte strukturierte Eingaben; kein beliebiger SVG/XML-Code. Kubische Pfadketten mit gemeinsamen Endpunkten, keine automatische Tangentenglättung, kein allgemeiner Pfadparser oder boolesche Geometrie. Kontrastprüfung ersetzt keine manuelle Barrierefreiheitsprüfung. Quellpfade allein sind keine vollständige Funktionsabnahme. Kein ungeprüfter Merge.
+
+## Website & Animation Studio / Website- und Animationsstudio
+
+[![Project Studio](assets/banners/project-studio.svg)](studio/project.html)
+
+Compose landing pages, portfolios and product pages with five safe component types. Reorder using drag-and-drop or move buttons, edit content, save multiple named projects locally, import Path Studio vectors and Design Token Studio JSON, edit/scrub keyframes, and export standalone HTML, CSS, SVG and JSON. The generated preview is sandboxed and does not execute arbitrary user markup. Path Studio adds translation, scaling, rotation, grid snapping, reversal and segment deletion.
+
+DE: Websites visuell komponieren, Komponenten verschieben, Projekte lokal speichern, Vektoren und Design-Tokens importieren, Keyframes bearbeiten und eigenständige HTML-Dateien exportieren. Keine externen Dienste erforderlich. Lokaler Speicher ist browsergebunden; JSON-Backups sichern.
+
+[Practical DE/EN lesson](masterclass/project-animation.md) · [100-phase evidence v6](.cryo/missions/phase-audit-v6.md) · [Project tests](tests/project.test.mjs). No new CI result is asserted until it is observed.
