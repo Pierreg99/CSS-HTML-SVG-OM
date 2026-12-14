@@ -1,0 +1,15 @@
+import {themes} from '../packages/cryo-design-tokens/index.mjs';
+import {defaultTokens,validateTokens,tokenCSS,tokenReport,parseTokens} from '../packages/cryo-design-tokens/studio.mjs';
+import {statusMessage,toggleButton,labeledList} from '../packages/cryo-html-components/controls.mjs';
+import {disclosure,metricCard} from '../packages/cryo-html-components/widgets.mjs';
+const $=id=>document.getElementById(id);let state=defaultTokens();
+for(const name of Object.keys(themes)){const o=document.createElement('option');o.value=name;o.textContent=name;$('preset').append(o);}
+const inputs={};
+for(const [k,v] of Object.entries(state)){const l=document.createElement('label'),n=document.createElement('input');l.textContent=k;n.id='token-'+k;n.type=typeof v==='string'?'color':'number';if(n.type==='number'){const bounds={radius:[0,32],space:[4,48],fontSize:[12,24]}[k];n.min=bounds[0];n.max=bounds[1];n.required=true;}l.append(n);$('token-fields').append(l);inputs[k]=n;}
+const preview=$('token-preview'),message=statusMessage(document,'Toggle inactive');preview.append(metricCard(document,'Capacity',75),disclosure(document,'Component details','Native disclosure'),toggleButton(document,'Preview toggle',false,v=>{message.textContent=v?'Toggle active':'Toggle inactive';}),message,labeledList(document,['Semantic tokens','Native controls','Local export']));
+function render(){for(const [k,v] of Object.entries(state)){inputs[k].value=String(v);preview.style.setProperty('--'+k,typeof v==='number'?v+'px':v);}preview.style.background=state.background;preview.style.color=state.text;preview.style.fontSize=state.fontSize+'px';preview.style.padding=state.space+'px';preview.style.borderRadius=state.radius+'px';$('css').value=tokenCSS(state);$('token-json').value=JSON.stringify(state,null,2);const q=tokenReport(state);$('contrast').textContent='Text/background '+q.background.toFixed(2)+':1; text/surface '+q.surface.toFixed(2)+':1; accent/background '+q.accent.toFixed(2)+':1.';}
+$('preset').addEventListener('change',()=>{state=defaultTokens($('preset').value);render();});
+$('token-form').addEventListener('submit',e=>e.preventDefault());$('token-form').addEventListener('input',()=>{try{if(!$('token-form').checkValidity())return;state=validateTokens(Object.fromEntries(Object.entries(inputs).map(([k,n])=>[k,n.type==='number'?n.valueAsNumber:n.value])));render();}catch(e){$('token-status').textContent=e.message;}});
+$('import-token').addEventListener('click',()=>{try{state=parseTokens($('token-json').value);render();$('token-status').textContent='Tokens imported.';}catch(e){$('token-status').textContent=e.message;}});
+function download(text,name,type){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('css-download').addEventListener('click',()=>download(tokenCSS(state),'cryo-tokens.css','text/css'));$('json-download').addEventListener('click',()=>download(JSON.stringify(state,null,2),'cryo-tokens.json','application/json'));render();

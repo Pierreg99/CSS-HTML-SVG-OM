@@ -28,3 +28,7 @@ Führe die Tests aus und prüfe Fokusreihenfolge, Layout bei 320 Pixeln, reduzie
 
 [Erweiterte CSS- und SVG-Demo](../../studio/advanced.html) · [Komponentenverträge](../component-contracts.md) · [Freigabenachweise](../release-evidence.md). Lokale Browserprüfung: `npm install --no-save --package-lock=false playwright@1.58.2`, `npx playwright install`, `node tests/browser.mjs`. Screenshots sind noch keine historischen Referenzbilder.
 
+
+## Erweiterte Studios
+
+[Path Studio](../../studio/path-studio.html) · [Design Token Studio](../../studio/token-studio.html) · [DE/EN Masterclass](../../masterclass/path-token.md)

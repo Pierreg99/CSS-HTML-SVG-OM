@@ -72,6 +72,28 @@ try{
    const vectorDownload=page.waitForEvent('download');await page.locator('#svg').click();
    assert.equal((await vectorDownload).suggestedFilename(),'cryo-composition.svg');
    item.audits.composer=await audit(page);await capture(page,name+'-composer');
+   await page.goto(root+'/studio/bezier.html');
+   await page.locator('#p1-0').fill('100');assert.match(await page.locator('#source').inputValue(),/C 100 10/);
+   await page.locator('#columns').fill('2');assert.match(await page.locator('#css-source').inputValue(),/\/ 2/);
+   await page.locator('#layout-preview summary').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#layout-preview details').getAttribute('open'),'');
+   const curveDownload=page.waitForEvent('download');await page.locator('#export').click();assert.equal((await curveDownload).suggestedFilename(),'cryo-bezier.svg');
+   item.audits.bezier=await audit(page);await capture(page,name+'-bezier');
+   for(const width of [320,768,1280]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'bezier overflow '+width);}
+   await page.goto(root+'/studio/path-studio.html');
+   await page.locator('#split').click();assert.equal((await page.locator('#source').inputValue()).match(/ C /g).length,3);
+   await page.locator('#node').selectOption('3');await page.locator('#node-x').fill('140');await page.locator('#apply-node').click();assert.match(await page.locator('#source').inputValue(),/140 /);
+   await page.locator('#duplicate').click();assert.equal(await page.locator('#layer option').count(),2);
+   await page.locator('#visibility').click();assert.equal((await page.locator('#source').inputValue()).match(/<path /g).length,1);
+   await page.locator('#lock').click();assert.ok(await page.locator('#apply-node').isDisabled());
+   await page.locator('#undo').click();assert.equal(await page.locator('#lock').getAttribute('aria-pressed'),'false');
+   item.audits.paths=await audit(page);await capture(page,name+'-paths');
+   await page.goto(root+'/studio/token-studio.html');
+   await page.locator('#token-radius').fill('24');assert.match(await page.locator('#css').inputValue(),/--radius: 24px/);
+   await page.getByRole('button',{name:'Preview toggle'}).focus();await page.keyboard.press('Enter');assert.equal(await page.getByRole('button',{name:'Preview toggle'}).getAttribute('aria-pressed'),'true');
+   await page.locator('#preset').selectOption('light');assert.match(await page.locator('#css').inputValue(),/#f1f5f9/);
+   await page.locator('#preset').selectOption('cryo');
+   item.audits.tokens=await audit(page);await capture(page,name+'-tokens');
+   for(const surface of ['path-studio.html','token-studio.html']){await page.goto(root+'/studio/'+surface);await page.setViewportSize({width:320,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,surface+' overflow');await page.setViewportSize({width:1280,height:900});}
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
    item.status='passed';

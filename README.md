@@ -2,63 +2,73 @@
 
 # CryoPG CSS · HTML · SVG Lab
 
-**CRYO ULTRA FUSION / ASTRA** — standards-first visual web engineering.
+**CRYO ULTRA FUSION / ASTRA** — local-first visual engineering workbench. / Lokale Entwicklungsumgebung für visuelle Webtechnik.
 
-[![Launch Studio](assets/banners/studio-index-html.svg)](studio/index.html) [![Masterclass](assets/banners/masterclass-README-md.svg)](masterclass/README.md) [![Deutsch](assets/banners/docs-de-README-md.svg)](docs/de/README.md) [![English](assets/banners/docs-en-README-md.svg)](docs/en/README.md) [![100 Phases](assets/banners/-cryo-missions-100-phases-md.svg)](.cryo/missions/100-phases.md) [![Agent Profiles](assets/banners/AGENTS-md.svg)](AGENTS.md)
+[![Launch Studio](assets/banners/studio-index-html.svg)](studio/index.html) [![Multi-segment Path Studio](assets/banners/path-studio.svg)](studio/path-studio.html) [![Design Token Studio](assets/banners/token-studio.svg)](studio/token-studio.html) [![Bézier & Layout Studio](assets/banners/bezier-studio.svg)](studio/bezier.html) [![Vector Composer](assets/banners/vector-composer.svg)](studio/composer.html)
 
-## Start / Schnellstart
+[![Masterclass](assets/banners/masterclass-README-md.svg)](masterclass/README.md) [![Deutsch](assets/banners/docs-de-README-md.svg)](docs/de/README.md) [![English](assets/banners/docs-en-README-md.svg)](docs/en/README.md) [![100 Phases](assets/banners/-cryo-missions-100-phases-md.svg)](.cryo/missions/100-phases.md) [![Agent Profiles](assets/banners/AGENTS-md.svg)](AGENTS.md)
 
-Requires Node.js 22+ for verification and local serving. No runtime npm dependencies.
+## Launch / Start
+
+Node.js 22+; no runtime npm dependencies. / Keine npm-Laufzeitabhängigkeiten.
+
 ```sh
 npm test
+npm run check
+npm run audit:phases
+npm run build
 npm start
 ```
-Open http://localhost:4173/studio/ . The HTML link above is repository source; use the local server for the running application.
 
-## Studio modules
+Open http://localhost:4173/studio/ . The CTA links above open source files, not a deployed service. / Die CTAs öffnen Quelldateien, keine veröffentlichte Anwendung.
 
-- ![code](assets/icons/code.svg) **HTML** — Semantic HTML & forms
-- ![grid](assets/icons/grid.svg) **CSS** — Modern layout & styling
-- ![vector](assets/icons/vector.svg) **SVG** — Vector engineering
-- ![palette](assets/icons/palette.svg) **Theme** — Design tokens & themes
-- ![wave](assets/icons/wave.svg) **Motion** — Accessible animations
-- ![layers](assets/icons/layers.svg) **Components** — Component gallery
-- ![palette](assets/icons/palette.svg) **Gradient** — Background generator
-- ![grid](assets/icons/grid.svg) **Layout** — Responsive layout
-- ![grid](assets/icons/grid.svg) **Dashboard** — Dashboard designer
-- ![vector](assets/icons/vector.svg) **HUD** — Game UI
-- ![code](assets/icons/code.svg) **README** — Badge & CTA generator
-- ![shield](assets/icons/shield.svg) **Accessibility** — Accessibility inspector
-- ![layers](assets/icons/layers.svg) **Templates** — Website templates
+## Studio cockpit / Studio-Zentrale
 
-Six reusable packages: [CSS](packages/cryo-css-core/index.css), [HTML](packages/cryo-html-components/index.mjs), [SVG](packages/cryo-svg-engine/index.mjs), [Themes](packages/cryo-theme-engine/index.mjs), [Motion](packages/cryo-motion/index.css), [Tokens](packages/cryo-design-tokens/index.mjs).
+| Studio | Capability / Funktion | Learn / Lernen |
+|---|---|---|
+| [![Paths](assets/icons/vector.svg) Path Studio](studio/path-studio.html) | Multi-segment curves, node editing, ordered layers, locking, visibility, undo, SVG/JSON | [Lesson DE/EN](masterclass/path-token.md) |
+| [![Tokens](assets/icons/palette.svg) Token Studio](studio/token-studio.html) | Presets, semantic colors, contrast, spacing, type, CSS/JSON | [Token engine](packages/cryo-design-tokens/studio.mjs) |
+| [Bézier & Layout](studio/bezier.html) | Single cubic segment and responsive CSS generator | [Lesson DE/EN](masterclass/bezier-layout.md) |
+| [Vector Composer](studio/composer.html) | Circle, rectangle, diamond layers, bounded history | [Guide DE/EN](docs/vector-composer.md) |
+| [Advanced Lab](studio/advanced.html) | Container queries, Flexbox, masks, filters, morphing and DOM timing | [Benchmarks](benchmarks/README.md) |
+| [Native Form Lab](examples/form.html) | Local browser validation | [HTML components](packages/cryo-html-components/index.mjs) |
 
-## Engineering quality
+## 13 core studio modules / 13 Kernmodule
 
-[Tests](tests/engine.test.mjs) · [CI](.github/workflows/ci.yml) · [Delivery workflow](.cryo/workflows/delivery.md) · [Security](SECURITY.md)
+| Module | Module | Module |
+|---|---|---|
+| HTML · semantic cards | CSS · layout | SVG · icons |
+| Themes · palettes | Motion · reduced motion | Components · gallery |
+| Gradients · backgrounds | Layout · responsive grids | Dashboard · metrics |
+| HUD · game UI | README · badge / CTA | Accessibility · contrast |
+| Templates · landing / portfolio / product | | |
 
-100-phase curriculum and implementation backlog; this branch delivers a working initial vertical slice, not 100 independently verified production releases. Studio previews use restricted DOM construction, not arbitrary HTML or SVG execution. CI and browser compatibility evidence are required before release.
+## Package map / Paketübersicht
 
-## Deutsch
+| Package | Source |
+|---|---|
+| ![CSS](assets/icons/grid.svg) CSS core | [Styles](packages/cryo-css-core/index.css) · [Grid generator](packages/cryo-css-core/layout.mjs) |
+| ![HTML](assets/icons/code.svg) HTML components | [DOM factory](packages/cryo-html-components/index.mjs) · [Widgets](packages/cryo-html-components/widgets.mjs) · [Controls](packages/cryo-html-components/controls.mjs) |
+| ![SVG](assets/icons/vector.svg) SVG engine | [Icons](packages/cryo-svg-engine/index.mjs) · [Composer](packages/cryo-svg-engine/composer.mjs) · [Bézier](packages/cryo-svg-engine/bezier.mjs) · [Path scenes](packages/cryo-svg-engine/path-scene.mjs) |
+| ![Tokens](assets/icons/palette.svg) Design tokens | [Core](packages/cryo-design-tokens/index.mjs) · [Studio](packages/cryo-design-tokens/studio.mjs) |
+| ![Themes](assets/icons/layers.svg) Theme engine | [Adapter](packages/cryo-theme-engine/index.mjs) |
+| ![Motion](assets/icons/wave.svg) Motion | [CSS animations](packages/cryo-motion/index.css) |
 
-Ein lokales, frameworkfreies Labor für semantisches HTML, moderne CSS-Layouts, SVG, Designsysteme und barrierearme Oberflächen. [Deutsche Anleitung](docs/de/README.md).
+## Engineering evidence / Qualitätsnachweise
 
-## Advanced engineering / Erweiterte Entwicklung
+| Gate | Evidence |
+|---|---|
+| Historical Node 22/24 | [PR #4 baseline run passed](https://github.com/Pierreg99/CryoPG-CSS-LAB-HTML-SVG/actions/runs/49403161452) |
+| Historical three-browser CI | [PR #4 baseline run passed](https://github.com/Pierreg99/CryoPG-CSS-LAB-HTML-SVG/actions/runs/49403161537) |
+| Current candidate | [PR #4](https://github.com/Pierreg99/CryoPG-CSS-LAB-HTML-SVG/pull/4) · inspect latest SHA and checks |
+| Phase ledger | [100-phase audit](.cryo/missions/phase-audit-v5.md) · [canonical roadmap](.cryo/missions/100-phases.md) |
+| Tests | [Core](tests/engine.test.mjs) · [Path/token tests](tests/path-token.test.mjs) · [Browser](tests/browser.mjs) |
+| Release | [Review checklist](docs/review-checklist.md) · [Visual baseline](tests/visual-baseline/README.md) · [Release evidence](docs/release-evidence.md) |
 
-[Flexbox, container queries and SVG effects](studio/advanced.html) · [Component contracts](docs/component-contracts.md) · [Release evidence](docs/release-evidence.md) · [Browser CI](.github/workflows/browser.yml).
+## Security & contribution / Sicherheit und Mitarbeit
 
-The advanced lab includes a synchronous DOM timing sample. Browser screenshots and deterministic repeat checks are configured; historical baselines, full accessibility validation and real release evidence remain review gates.
+[![Security](assets/icons/shield.svg) Security policy](SECURITY.md) · [Agent contracts](AGENTS.md) · [Delivery workflow](.cryo/workflows/delivery.md) · [CI configuration](.github/workflows/ci.yml) · [Browser CI](.github/workflows/browser.yml)
 
-## Quality upgrade v0.2 / Qualitätsupgrade
+Bounded structured inputs; no arbitrary SVG/XML execution. Path Studio supports cubic chains with shared endpoints, not automatic tangent smoothing, arbitrary path parsing or boolean geometry. Token contrast is informational; manual accessibility and approved historical screenshots remain release gates. Source-target existence is not full functional acceptance of 100 phases.
 
-[Native form lab](examples/form.html) · [Review checklist](docs/review-checklist.md) · [Visual baseline procedure](tests/visual-baseline/README.md).
-
-Build static output with `npm run build`. Browser CI pins Ubuntu 24.04 and produces accessibility, viewport, export, screenshot and DOM-timing evidence. Approved historical visual baselines and manual release review remain separate gates. README module exports a generated SVG badge or a repository-relative Markdown CTA (export the SVG separately).
-
-## Vector Composer / Vektor-Editor
-
-[![Vector Composer](assets/banners/vector-composer.svg)](studio/composer.html)
-
-Layer-based SVG composition with bounded history and JSON round trip. / Ebenenbasierter SVG-Editor mit begrenzter Historie und JSON-Rundlauf.
-
-[Guide DE/EN](docs/vector-composer.md) · [Masterclass exercise](masterclass/vector-composition.md) · [Unit tests](tests/composer.test.mjs). Open http://localhost:4173/studio/composer.html after npm start. This is a source link, not a deployed service.
+Begrenzte strukturierte Eingaben; kein beliebiger SVG/XML-Code. Kubische Pfadketten mit gemeinsamen Endpunkten, keine automatische Tangentenglättung, kein allgemeiner Pfadparser oder boolesche Geometrie. Kontrastprüfung ersetzt keine manuelle Barrierefreiheitsprüfung. Quellpfade allein sind keine vollständige Funktionsabnahme. Kein ungeprüfter Merge.
