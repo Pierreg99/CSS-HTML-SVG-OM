@@ -186,7 +186,7 @@ try{
    const archive=page.waitForEvent('download');await page.locator('#export').click();const zip=await archive;assert.equal(zip.suggestedFilename(),'cryo-website.zip');assert.equal(await zip.failure(),null);
    for(const width of [320,768,1280]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'workspace overflow '+width);}
    const colors=await page.locator('#add-page').evaluate(e=>{const s=getComputedStyle(e);return {background:s.backgroundColor,color:s.color};});assert.equal(colors.background,'rgb(20, 43, 64)');assert.equal(colors.color,'rgb(237, 247, 255)');
-   await page.locator('#add-page').focus();assert.notEqual(await page.locator('#add-page').evaluate(e=>getComputedStyle(e).outlineStyle),'none');console.log('PASS browser phase 029 '+name);
+   await page.locator('#add-page').focus();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');assert.notEqual(await page.locator('#add-page').evaluate(e=>getComputedStyle(e).outlineStyle),'none');console.log('PASS browser phase 029 '+name);
    item.audits.workspace=await audit(page);await capture(page,name+'-workspace');
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');

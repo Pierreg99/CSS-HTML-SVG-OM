@@ -22,3 +22,11 @@
 12 pages, 64 components per page, four parent levels, 32 independent tracks, 24 reusable leaves, 10 previous IndexedDB revisions, uncompressed ZIP. No cloud synchronization, arbitrary HTML import or general polygon boolean operations. / Keine Cloud-Synchronisierung, beliebiger HTML-Import oder allgemeinen booleschen Polygonoperationen. Browser storage can be cleared; keep JSON and ZIP backups.
 
 [Workspace](../studio/workspace.html) · [Tests](../tests/workspace.test.mjs) · [Phase evidence](../.cryo/missions/phase-audit-v8.md).
+
+## Page lifecycle and quality gate / Seitenverwaltung und Qualitätsprüfung
+
+EN: Select a page, enter its new slug and title and apply the change. Verify navigation and animation targets follow the new slug. Remove a non-home page after confirmation; export the ZIP and verify the removed page is absent. The index slug cannot change and the home page cannot be removed. Use Tab to navigate the workspace controls, verify visible focus and run the complete browser audit. A passing isolated assertion does not supersede a failed full accessibility gate.
+
+DE: Wähle eine Seite, gib neuen Slug und Titel ein und übernimm die Änderung. Prüfe Navigation und Animationsziele. Entferne nach Bestätigung eine Unterseite, exportiere die ZIP und prüfe, dass die entfernte Seite fehlt. Der Index-Slug und die Startseite bleiben geschützt. Navigiere mit Tab, prüfe sichtbaren Fokus und führe den vollständigen Browser-Audit aus. Ein einzelner erfolgreicher Test ersetzt keinen fehlgeschlagenen Barrierefreiheits-Audit.
+
+[Evidence ledger](../.cryo/missions/phase-audit-v8-followup.md).

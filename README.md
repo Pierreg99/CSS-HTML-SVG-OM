@@ -100,3 +100,11 @@ Multi-page static website builder, nested component trees with drag-and-drop and
 DE: Mehrseitiger Website-Workspace mit verschachtelten Komponenten, lokaler Versionshistorie, Designbibliothek, getrennten Animationsspuren und vollständigem statischem ZIP-Export. Keine Cloud-Synchronisation oder beliebiger HTML-Import.
 
 [Workshop DE/EN](masterclass/workspace-v8.md) · [Phase evidence v8](.cryo/missions/phase-audit-v8.md) · [Workspace tests](tests/workspace.test.mjs).
+
+### Workspace v8 — follow-up / Qualitätsnacharbeit
+
+[![Workspace v8](assets/banners/workspace-v8.svg)](studio/workspace.html)
+
+Rename or remove pages while preserving valid animation references; the home page is protected. Explicit workspace button colors address observed WebKit contrast findings. [Individual evidence v8 follow-up](.cryo/missions/phase-audit-v8-followup.md) separates historical passing assertions, the failed full browser audit and newly configured checks.
+
+DE: Seiten umbenennen oder entfernen; Animationsreferenzen werden angepasst, die Startseite bleibt geschützt. Explizite Schaltflächenfarben adressieren den beobachteten WebKit-Kontrastfehler. Neue CI-Abnahme noch offen.

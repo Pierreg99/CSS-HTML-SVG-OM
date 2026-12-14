@@ -19,3 +19,7 @@ Native details and quote components, column spans, duplication, 32-step in-memor
 ## Workspace v8 candidate
 
 Multi-page nested website builder, IndexedDB revision history, design library, per-component animation tracks, cubic bounds and endpoint geometry, complete static ZIP export, new unit/browser phase assertions and bilingual workshop. Exact candidate CI pending.
+
+## v8 workspace follow-up
+
+Explicit button foreground/background, focus and disabled styling for WebKit contrast; page rename and deletion with protected home and animation cleanup; one new unit test and thirteen additional named browser assertions. Candidate CI pending.
