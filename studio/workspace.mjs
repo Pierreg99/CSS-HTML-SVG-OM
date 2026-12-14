@@ -1,4 +1,4 @@
-import {kinds,defaultWorkspace,validateWorkspace,parseWorkspace,addPage,addNode,moveNode,updateNode,removeNode,storeComponent,insertComponent,setTrack,sampleTracks,pageHTML,websiteFiles,removeTrack,designLibrary,importDesignLibrary,scrubHTML} from '../packages/cryo-html-components/workspace.mjs';
+import {kinds,defaultWorkspace,validateWorkspace,parseWorkspace,addPage,renamePage,removePage,addNode,moveNode,updateNode,removeNode,storeComponent,insertComponent,setTrack,sampleTracks,pageHTML,websiteFiles,removeTrack,designLibrary,importDesignLibrary,scrubHTML} from '../packages/cryo-html-components/workspace.mjs';
 import {openWorkspaceDB,saveWorkspace,loadWorkspace,listWorkspaces,revisionWorkspace} from '../packages/cryo-html-components/workspace-storage.mjs';
 import {zipFiles} from '../packages/cryo-html-components/zip.mjs';
 import {defaultTimeline} from '../packages/cryo-motion/timeline.mjs';
@@ -16,7 +16,7 @@ function tree(parent){const ul=document.createElement('ul');for(const n of curre
 function samples(){const t=Number($('time').value),all=sampleTracks(w,t);$('samples').value=t+'ms · '+all.map(x=>x.page+'/'+x.target+': '+x.x.toFixed(1)+'px, opacity '+x.opacity.toFixed(2)).join(' · ');$('track-lanes').replaceChildren(...w.tracks.map((track,i)=>{const d=document.createElement('div'),b=document.createElement('div');d.className='lane';d.textContent=track.page+'/'+track.target+' · '+track.delay+'ms + '+track.timeline.duration+'ms';b.className='lane-bar';b.style.width=Math.max(0,Math.min(100,(t-track.delay)/track.timeline.duration*100))+'%';d.append(b);return d;}));}
 function render(){
  if(!w.pages.some(p=>p.slug===page))page='index';if(!active())selected=current().nodes[0]?.id??'';
- opts($('page'),w.pages.map(p=>[p.slug,p.title]),page);opts($('kind'),kinds.map(k=>[k,k]),$('kind').value||'card');
+ opts($('page'),w.pages.map(p=>[p.slug,p.title]),page);$('remove-page').disabled=page==='index';opts($('kind'),kinds.map(k=>[k,k]),$('kind').value||'card');
  $('tree').replaceChildren(tree(null));const n=active();$('node-title').value=n?.title??'';$('body').value=n?.body??'';
  opts($('parent'),[['','Root'],...current().nodes.filter(n=>n.kind==='group'&&n.id!==selected).map(n=>[n.id,n.title])],n?.parent??'');
  for(const id of ['apply-node','move','root-drop','earlier','later','remove','track'])$(id).disabled=!n;
@@ -26,8 +26,10 @@ function render(){
 }
 function edit(fn){try{w=validateWorkspace(fn(w));render();status('Updated.');}catch(e){status(e.message);}}
 const on=(id,fn)=>$(id).addEventListener('click',fn);
-$('page').addEventListener('change',()=>{page=$('page').value;selected='';render();});
+$('page').addEventListener('change',()=>{page=$('page').value;selected='';render();$('slug').value=current().slug;$('page-title').value=current().title;});
 on('add-page',()=>edit(v=>{const next=addPage(v,$('slug').value,$('page-title').value);page=$('slug').value;selected='';return next;}));
+on('rename-page',()=>edit(v=>{const next=renamePage(v,page,$('slug').value,$('page-title').value);page=$('slug').value;return next;}));
+on('remove-page',()=>{if(page==='index'||!confirm('Remove this page and its animation tracks?'))return;edit(v=>{const next=removePage(v,page);page='index';selected='';return next;});});
 on('add-node',()=>edit(v=>{const id=fresh(),kind=$('kind').value;const next=addNode(v,page,{id,parent:active()?.kind==='group'?selected:active()?.parent??null,kind,title:'New '+kind,body:'Edit this content.'});selected=id;return next;}));
 on('apply-node',()=>edit(v=>updateNode(v,page,selected,{title:$('node-title').value,body:$('body').value})));
 on('remove',()=>edit(v=>removeNode(v,page,selected)));

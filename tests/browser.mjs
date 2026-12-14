@@ -148,9 +148,28 @@ try{
    assert.equal(await page.locator('.cluster').evaluate(e=>getComputedStyle(e).display),'flex');
    assert.equal(await page.locator('.adaptive').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),2);
    await page.locator('#width').evaluate(e=>{e.value='220';e.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await page.locator('.adaptive').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),1);console.log('PASS browser phases 025 026 '+name);
+   // Additional functional receipts for previously untagged phases.
+   assert.equal(await page.locator('body').evaluate(e=>getComputedStyle(e).margin),'0px');assert.equal(await page.locator('.adaptive').evaluate(e=>getComputedStyle(e).boxSizing),'border-box');console.log('PASS browser phase 021 '+name);
+   assert.equal(await page.locator('.adaptive').evaluate(e=>getComputedStyle(e).paddingInlineStart),'16px');console.log('PASS browser phase 027 '+name);
+   await page.locator('#blur').evaluate(e=>{e.value='4';e.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await page.locator('#blur-effect').getAttribute('stdDeviation'),'4');
+   await page.locator('#mask').uncheck();assert.equal(await page.locator('#shape').getAttribute('mask'),null);await page.locator('#mask').check();assert.equal(await page.locator('#shape').getAttribute('mask'),'url(#radial)');console.log('PASS browser phase 038 '+name);
+   await page.locator('#morph').evaluate(e=>{e.value='50';e.dispatchEvent(new Event('input',{bubbles:true}));});assert.match(await page.locator('#shape').getAttribute('points'),/^65.00,17.50/);console.log('PASS browser phase 059 '+name);
+   await page.locator('#measure').click();assert.match(await page.locator('#measurement').textContent(),/^[0-9.]+ ms for 100 synchronous DOM/);console.log('PASS browser phase 060 '+name);
+   await page.emulateMedia({reducedMotion:'no-preference'});
+   assert.equal(await page.locator('.motion-transition').first().evaluate(e=>getComputedStyle(e).transitionDuration),'0.18s, 0.18s');console.log('PASS browser phase 055 '+name);
+   await page.goto(root+'/studio/');assert.equal(await page.locator('#modules button').count(),13);
+   await page.getByRole('button',{name:'HTML',exact:true}).click();assert.equal(await page.locator('#module-title').textContent(),'HTML');console.log('PASS browser phase 061 '+name);
+   await page.locator('input[name=title]').fill('Functional HTML');assert.match(await page.locator('#source').inputValue(),/Functional HTML/);assert.match(await page.locator('#preview').textContent(),/Functional HTML/);console.log('PASS browser phase 062 '+name);
+   await page.getByRole('button',{name:'CSS',exact:true}).click();await page.locator('input[name=gap]').evaluate(e=>{e.value='24';e.dispatchEvent(new Event('input',{bubbles:true}));});assert.equal(await page.locator('#preview .grid').evaluate(e=>getComputedStyle(e).gap),'24px');assert.match(await page.locator('#source').inputValue(),/gap:24px/);console.log('PASS browser phase 063 '+name);
+   await page.getByRole('button',{name:'Motion',exact:true}).click();assert.equal(await page.locator('#preview .motion-orb').evaluate(e=>getComputedStyle(e).animationName),'cryo-pulse');console.log('PASS browser phase 051 '+name);
+   await page.locator('select[name=motion]').selectOption('slide');assert.equal(await page.locator('#preview .motion-orb').evaluate(e=>getComputedStyle(e).animationName),'cryo-slide');console.log('PASS browser phase 052 '+name);
+   const cssDownload=page.waitForEvent('download');await page.locator('#download').click();assert.equal((await cssDownload).suggestedFilename(),'cryo-motion.css');console.log('PASS browser phase 070 '+name);
+   await page.emulateMedia({reducedMotion:'reduce'});
    await page.goto(root+'/studio/workspace.html');
    await page.locator('#save').waitFor();await page.waitForFunction(()=>!document.getElementById('save').disabled);
    await page.locator('#add-page').click();assert.equal(await page.locator('#page').inputValue(),'contact');
+   await page.locator('#slug').fill('support');await page.locator('#page-title').fill('Support');await page.locator('#rename-page').click();assert.equal(await page.locator('#page').inputValue(),'support');
+   page.once('dialog',d=>d.accept());await page.locator('#remove-page').click();assert.equal(await page.locator('#page').inputValue(),'index');assert.equal(await page.locator('#page option').count(),2);
    await page.locator('#page').selectOption('index');await page.locator('#tree [data-node=card]').click();
    await page.locator('#store-component').click();await page.locator('#insert-component').click();
    await page.locator('#root-drop').click();assert.equal(JSON.parse(await page.locator('#json').inputValue()).pages[0].nodes.find(n=>n.id==='component-1').parent,null);
@@ -166,6 +185,8 @@ try{
    assert.equal(JSON.parse(await page.locator('#json').inputValue()).pages[0].nodes.find(n=>n.id==='welcome').title,'Welcome');
    const archive=page.waitForEvent('download');await page.locator('#export').click();const zip=await archive;assert.equal(zip.suggestedFilename(),'cryo-website.zip');assert.equal(await zip.failure(),null);
    for(const width of [320,768,1280]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'workspace overflow '+width);}
+   const colors=await page.locator('#add-page').evaluate(e=>{const s=getComputedStyle(e);return {background:s.backgroundColor,color:s.color};});assert.equal(colors.background,'rgb(20, 43, 64)');assert.equal(colors.color,'rgb(237, 247, 255)');
+   await page.locator('#add-page').focus();assert.notEqual(await page.locator('#add-page').evaluate(e=>getComputedStyle(e).outlineStyle),'none');console.log('PASS browser phase 029 '+name);
    item.audits.workspace=await audit(page);await capture(page,name+'-workspace');
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
