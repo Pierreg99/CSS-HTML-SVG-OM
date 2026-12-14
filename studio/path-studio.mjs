@@ -1,4 +1,4 @@
-import {defaultDocument,defaultLayer,validateDocument,multiPath,setNode,splitSegment,appendSegment,moveLayer,documentSVG,parseDocument} from '../packages/cryo-svg-engine/path-scene.mjs';
+import {defaultDocument,defaultLayer,validateDocument,multiPath,setNode,splitSegment,appendSegment,moveLayer,documentSVG,parseDocument,transformLayer,reverseLayer,deleteSegment} from '../packages/cryo-svg-engine/path-scene.mjs';
 const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
 let doc=defaultDocument(),active=0,node=0,past=[],future=[],drag=null;
 const selected=()=>doc.layers[active];
@@ -20,7 +20,7 @@ function render(){
  for(const id of ['name','stroke','stroke-width','node','node-x','node-y','apply-node','split','append','segment'])$(id).disabled=!l||l.locked;
  for(const id of ['duplicate','remove','visibility','lock'])$(id).disabled=!l;
  $('remove').disabled=!l||l.locked;$('up').disabled=!l||active===0;$('down').disabled=!l||active===doc.layers.length-1;$('add-layer').disabled=doc.layers.length>=16;$('duplicate').disabled=!l||doc.layers.length>=16;
- $('split').disabled=!l||l.locked||l.points.length>=49;$('append').disabled=$('split').disabled;$('undo').disabled=!past.length;$('redo').disabled=!future.length;
+ $('split').disabled=!l||l.locked||l.points.length>=49;$('append').disabled=$('split').disabled;$('transform').disabled=!l||l.locked;$('reverse').disabled=!l||l.locked;$('delete-segment').disabled=!l||l.locked||l.points.length<=4;$('undo').disabled=!past.length;$('redo').disabled=!future.length;
  paint();$('status').textContent=doc.layers.length+' layers; '+(l?(l.points.length-1)/3:0)+' selected segments.';
 }
 function act(fn){try{fn();render();}catch(e){$('status').textContent=e.message;}}
@@ -36,6 +36,9 @@ for(const [id,key] of [['name','name'],['stroke','color'],['stroke-width','width
 on('apply-node',()=>change(d=>{d.layers[active]=setNode(d.layers[active],node,[$('node-x').valueAsNumber,$('node-y').valueAsNumber]);}));
 on('split',()=>change(d=>{d.layers[active]=splitSegment(d.layers[active],Number($('segment').value));}));
 on('append',()=>change(d=>{const l=d.layers[active],p=l.points.at(-1),x=p[0],y=p[1],dir=x>160?-1:1,dy=y>100?-1:1;d.layers[active]=appendSegment(l,[[x+dir*10,y+dy*15],[x+dir*20,y+dy*25],[x+dir*40,y]]);}));
+on('transform',()=>change(d=>{d.layers[active]=transformLayer(d.layers[active],Object.fromEntries(['dx','dy','scale','angle','snap'].map(id=>[id,$(id).valueAsNumber])));}));
+on('reverse',()=>change(d=>{d.layers[active]=reverseLayer(d.layers[active]);}));
+on('delete-segment',()=>change(d=>{d.layers[active]=deleteSegment(d.layers[active],Number($('segment').value));}));
 on('undo',()=>{if(past.length){future.push(doc);doc=past.pop();}});on('redo',()=>{if(future.length){past.push(doc);doc=future.pop();}});
 $('canvas').addEventListener('pointerdown',e=>{if(e.target.dataset.node===undefined||!selected()||selected().locked)return;node=Number(e.target.dataset.node);drag={id:e.pointerId,original:doc};$('canvas').setPointerCapture(e.pointerId);e.preventDefault();});
 $('canvas').addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const m=$('canvas').getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());const d=validateDocument(doc);d.layers[active]=setNode(d.layers[active],node,[Math.round(Math.max(0,Math.min(320,p.x))),Math.round(Math.max(0,Math.min(200,p.y)))]);doc=d;paint();$('node-x').value=d.layers[active].points[node][0];$('node-y').value=d.layers[active].points[node][1];});
