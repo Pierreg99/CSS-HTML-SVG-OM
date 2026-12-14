@@ -1,4 +1,4 @@
-import {defaultDocument,defaultLayer,validateDocument,multiPath,setNode,splitSegment,appendSegment,moveLayer,documentSVG,parseDocument,transformLayer,reverseLayer,deleteSegment} from '../packages/cryo-svg-engine/path-scene.mjs';
+import {defaultDocument,defaultLayer,validateDocument,multiPath,setNode,splitSegment,appendSegment,moveLayer,documentSVG,parseDocument,transformLayer,reverseLayer,deleteSegment,layerBounds,mirrorLayer,alignLayer} from '../packages/cryo-svg-engine/path-scene.mjs';
 const $=id=>document.getElementById(id),ns='http://www.w3.org/2000/svg';
 let doc=defaultDocument(),active=0,node=0,past=[],future=[],drag=null;
 const selected=()=>doc.layers[active];
@@ -21,6 +21,7 @@ function render(){
  for(const id of ['duplicate','remove','visibility','lock'])$(id).disabled=!l;
  $('remove').disabled=!l||l.locked;$('up').disabled=!l||active===0;$('down').disabled=!l||active===doc.layers.length-1;$('add-layer').disabled=doc.layers.length>=16;$('duplicate').disabled=!l||doc.layers.length>=16;
  $('split').disabled=!l||l.locked||l.points.length>=49;$('append').disabled=$('split').disabled;$('transform').disabled=!l||l.locked;$('reverse').disabled=!l||l.locked;$('delete-segment').disabled=!l||l.locked||l.points.length<=4;$('undo').disabled=!past.length;$('redo').disabled=!future.length;
+ for(const id of ['mirror-x','mirror-y','center-x','center-y'])$(id).disabled=!l||l.locked;const b=l?layerBounds(l):null;$('bounds').value=b?'Control-point bounds: '+(b.right-b.left).toFixed(1)+' × '+(b.bottom-b.top).toFixed(1):'No layer';
  paint();$('status').textContent=doc.layers.length+' layers; '+(l?(l.points.length-1)/3:0)+' selected segments.';
 }
 function act(fn){try{fn();render();}catch(e){$('status').textContent=e.message;}}
@@ -37,6 +38,7 @@ on('apply-node',()=>change(d=>{d.layers[active]=setNode(d.layers[active],node,[$
 on('split',()=>change(d=>{d.layers[active]=splitSegment(d.layers[active],Number($('segment').value));}));
 on('append',()=>change(d=>{const l=d.layers[active],p=l.points.at(-1),x=p[0],y=p[1],dir=x>160?-1:1,dy=y>100?-1:1;d.layers[active]=appendSegment(l,[[x+dir*10,y+dy*15],[x+dir*20,y+dy*25],[x+dir*40,y]]);}));
 on('transform',()=>change(d=>{d.layers[active]=transformLayer(d.layers[active],Object.fromEntries(['dx','dy','scale','angle','snap'].map(id=>[id,$(id).valueAsNumber])));}));
+for(const axis of ['x','y']){on('mirror-'+axis,()=>change(d=>{d.layers[active]=mirrorLayer(d.layers[active],axis);}));on('center-'+axis,()=>change(d=>{d.layers[active]=alignLayer(d.layers[active],axis);}));}
 on('reverse',()=>change(d=>{d.layers[active]=reverseLayer(d.layers[active]);}));
 on('delete-segment',()=>change(d=>{d.layers[active]=deleteSegment(d.layers[active],Number($('segment').value));}));
 on('undo',()=>{if(past.length){future.push(doc);doc=past.pop();}});on('redo',()=>{if(future.length){past.push(doc);doc=future.pop();}});
