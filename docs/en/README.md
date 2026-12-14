@@ -36,3 +36,5 @@ Run the tests and check focus order, 320px layout, reduced motion and keyboard o
 ## Website & Animation workshop
 
 [Practical DE/EN lesson](../../masterclass/project-animation.md) — Project library, drag-and-drop, keyframes, vector and token imports.
+
+[Advanced project workshop DE/EN](../../masterclass/project-upgrade.md) — undo/redo, revision recovery, design packs, vector tools and animation easing.

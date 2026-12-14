@@ -35,3 +35,7 @@ export function transformLayer(layer,{dx=0,dy=0,scale=1,angle=0,snap=0}={}){
 }
 export function reverseLayer(layer){const l=validateLayer(layer);if(l.locked)throw new Error('Layer is locked');l.points.reverse();return l;}
 export function deleteSegment(layer,index){const l=validateLayer(layer);if(l.locked)throw new Error('Layer is locked');const count=(l.points.length-1)/3;int(index,0,count-1);if(count===1)throw new RangeError('At least one segment required');if(index===0)l.points.splice(0,3);else l.points.splice(index*3+1,3);return validateLayer(l);}
+
+export function layerBounds(layer){const l=validateLayer(layer),xs=l.points.map(p=>p[0]),ys=l.points.map(p=>p[1]);return {left:Math.min(...xs),right:Math.max(...xs),top:Math.min(...ys),bottom:Math.max(...ys)};}
+export function mirrorLayer(layer,axis){const l=validateLayer(layer);if(l.locked)throw new Error('Layer is locked');const b=layerBounds(l);if(!['x','y'].includes(axis))throw new RangeError('Invalid mirror axis');l.points=l.points.map(([x,y])=>axis==='x'?[b.left+b.right-x,y]:[x,b.top+b.bottom-y]);return validateLayer(l);}
+export function alignLayer(layer,axis){const b=layerBounds(layer);if(axis==='x')return transformLayer(layer,{dx:160-(b.left+b.right)/2});if(axis==='y')return transformLayer(layer,{dy:100-(b.top+b.bottom)/2});throw new RangeError('Invalid alignment axis');}
