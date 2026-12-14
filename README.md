@@ -108,3 +108,11 @@ DE: Mehrseitiger Website-Workspace mit verschachtelten Komponenten, lokaler Vers
 Rename or remove pages while preserving valid animation references; the home page is protected. Explicit workspace button colors address observed WebKit contrast findings. [Individual evidence v8 follow-up](.cryo/missions/phase-audit-v8-followup.md) separates historical passing assertions, the failed full browser audit and newly configured checks.
 
 DE: Seiten umbenennen oder entfernen; Animationsreferenzen werden angepasst, die Startseite bleibt geschützt. Explizite Schaltflächenfarben adressieren den beobachteten WebKit-Kontrastfehler. Neue CI-Abnahme noch offen.
+
+### Workspace v8 — verified baseline & integration checks
+
+[![Workspace v8](assets/banners/workspace-v8.svg)](studio/workspace.html)
+
+Baseline 7d93cfa: 165 passing tests, 63 distinct phase-tagged functional assertions, all three browsers and automated accessibility gate passed. New candidate adds reversible splitting of a path at an interior anchor, drag-and-drop selection preservation and stronger browser tests for actual archive contents, IndexedDB concurrency and timeline sampling. [Evidence ledger](.cryo/missions/phase-audit-v8-verified.md) · [Workshop DE/EN](masterclass/workspace-v8.md). New CI pending at authoring.
+
+DE: Verifizierter Ausgangsstand mit 165 Tests und 63 begrenzten funktionalen Phasennachweisen. Neue Pfadtrennung, Drag-and-drop-Auswahl, ZIP-Inhaltsprüfung, parallele IndexedDB-Schreibvorgänge und Timeline-Prüfung. Neue CI-Abnahme getrennt vom historischen Nachweis.

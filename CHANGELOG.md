@@ -23,3 +23,7 @@ Multi-page nested website builder, IndexedDB revision history, design library, p
 ## v8 workspace follow-up
 
 Explicit button foreground/background, focus and disabled styling for WebKit contrast; page rename and deletion with protected home and animation cleanup; one new unit test and thirteen additional named browser assertions. Candidate CI pending.
+
+## v8 integration verification
+
+Observed previous candidate: 165 passing tests and all three browser engines including automated accessibility gate. New reversible path separation, moved-node selection preservation, downloaded ZIP content and CRC checks, concurrent IndexedDB writes, timeline sampling and four named browser phase checks; new CI pending.

@@ -30,3 +30,11 @@ EN: Select a page, enter its new slug and title and apply the change. Verify nav
 DE: Wähle eine Seite, gib neuen Slug und Titel ein und übernimm die Änderung. Prüfe Navigation und Animationsziele. Entferne nach Bestätigung eine Unterseite, exportiere die ZIP und prüfe, dass die entfernte Seite fehlt. Der Index-Slug und die Startseite bleiben geschützt. Navigiere mit Tab, prüfe sichtbaren Fokus und führe den vollständigen Browser-Audit aus. Ein einzelner erfolgreicher Test ersetzt keinen fehlgeschlagenen Barrierefreiheits-Audit.
 
 [Evidence ledger](../.cryo/missions/phase-audit-v8-followup.md).
+
+## Integration verification / Integrationsabnahme
+
+EN: Separate the first vector path at interior anchor 1, inspect the two resulting paths, then join them. Original cubic control points must roundtrip exactly. Drag a nested component before the hero and back into its group; the moved node stays selected. Assign independent tracks with a 600ms delay to the second track, then scrub to 600ms and compare both samples. Save, reload and restore a revision. Export ZIP and verify both HTML pages, CSS, SVG and workspace JSON, including relative navigation. The browser test additionally checks CRC32 for downloaded entries and concurrent IndexedDB write ordering. No general boolean geometry or cloud sync is implied.
+
+DE: Trenne den ersten Vektorpfad am inneren Anker 1 und verbinde die beiden Pfade wieder. Die kubischen Kontrollpunkte müssen exakt erhalten bleiben. Ziehe eine verschachtelte Komponente vor den Hero und zurück in die Gruppe; das verschobene Element bleibt ausgewählt. Weise unabhängige Spuren zu, verzögere die zweite um 600 ms und prüfe beide Werte bei 600 ms. Speichere, lade neu und stelle eine Revision wieder her. Exportiere ZIP und prüfe beide HTML-Seiten, CSS, SVG, Projekt-JSON und relative Navigation. Der Browsertest prüft zusätzlich CRC32 der tatsächlich heruntergeladenen Einträge und parallele IndexedDB-Schreibvorgänge. Allgemeine boolesche Geometrie und Cloud-Synchronisierung sind nicht enthalten.
+
+[Observed evidence](../.cryo/missions/phase-audit-v8-verified.md).
