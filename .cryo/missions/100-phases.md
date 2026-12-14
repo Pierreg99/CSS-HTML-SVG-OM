@@ -1,6 +1,6 @@
 # Astra 100-phase mission / 100-Phasen-Mission
 
-Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN` = further implementation/review. Neither status claims tests passed. Each phase requires its own observed evidence before closure.
+Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN` = further implementation/review. `CONFIGURED` = automated check or review procedure exists but execution/approval remains outstanding. No status claims tests passed. Each phase requires its own observed evidence before closure.
 
 ## Foundation / Grundlagen
 
@@ -24,7 +24,7 @@ Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN`
 | 011 | Document structure / Dokumentstruktur | INITIAL | `packages/cryo-html-components/index.mjs` |
 | 012 | Semantic landmarks / Semantische Bereiche | INITIAL | `packages/cryo-html-components/index.mjs` |
 | 013 | Headings / Überschriften | INITIAL | `packages/cryo-html-components/index.mjs` |
-| 014 | Lists / Listen | OPEN | `packages/cryo-html-components/index.mjs` |
+| 014 | Lists / Listen | INITIAL | `studio/advanced.html` |
 | 015 | Forms / Formulare | INITIAL | `packages/cryo-html-components/index.mjs` |
 | 016 | Labels / Beschriftungen | INITIAL | `packages/cryo-html-components/index.mjs` |
 | 017 | Native details / Native Details | INITIAL | `packages/cryo-html-components/index.mjs` |
@@ -40,9 +40,9 @@ Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN`
 | 022 | Cascade layers / Kaskadenebenen | INITIAL | `packages/cryo-css-core/index.css` |
 | 023 | Custom properties / CSS-Variablen | INITIAL | `packages/cryo-css-core/index.css` |
 | 024 | Grid / Grid | INITIAL | `packages/cryo-css-core/index.css` |
-| 025 | Flexbox / Flexbox | OPEN | `packages/cryo-css-core/index.css` |
-| 026 | Container queries / Container-Abfragen | OPEN | `packages/cryo-css-core/index.css` |
-| 027 | Logical properties / Logische Eigenschaften | OPEN | `packages/cryo-css-core/index.css` |
+| 025 | Flexbox / Flexbox | INITIAL | `packages/cryo-css-core/index.css` |
+| 026 | Container queries / Container-Abfragen | INITIAL | `packages/cryo-css-core/index.css` |
+| 027 | Logical properties / Logische Eigenschaften | INITIAL | `packages/cryo-css-core/index.css` |
 | 028 | Responsive units / Responsive Einheiten | INITIAL | `packages/cryo-css-core/index.css` |
 | 029 | Focus styling / Fokusgestaltung | INITIAL | `packages/cryo-css-core/index.css` |
 | 030 | CSS export / CSS-Export | INITIAL | `packages/cryo-css-core/index.css` |
@@ -58,7 +58,7 @@ Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN`
 | 035 | Accessible titles / Zugängliche Titel | INITIAL | `packages/cryo-svg-engine/index.mjs` |
 | 036 | XML escaping / XML-Escaping | INITIAL | `packages/cryo-svg-engine/index.mjs` |
 | 037 | Gradients / Verläufe | INITIAL | `packages/cryo-svg-engine/index.mjs` |
-| 038 | Masks and filters / Masken und Filter | OPEN | `packages/cryo-svg-engine/index.mjs` |
+| 038 | Masks and filters / Masken und Filter | INITIAL | `studio/advanced.html` |
 | 039 | Icon inventory / Icon-Inventar | INITIAL | `packages/cryo-svg-engine/index.mjs` |
 | 040 | SVG export / SVG-Export | INITIAL | `packages/cryo-svg-engine/index.mjs` |
 
@@ -68,13 +68,13 @@ Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN`
 |---|---|---|---|
 | 041 | Color tokens / Farb-Tokens | INITIAL | `packages/cryo-design-tokens/index.mjs` |
 | 042 | Typography / Typografie | INITIAL | `packages/cryo-design-tokens/index.mjs` |
-| 043 | Spacing / Abstände | OPEN | `packages/cryo-design-tokens/index.mjs` |
+| 043 | Spacing / Abstände | INITIAL | `packages/cryo-css-core/index.css` |
 | 044 | Radius / Rundungen | INITIAL | `packages/cryo-design-tokens/index.mjs` |
 | 045 | Theme adapters / Theme-Adapter | INITIAL | `packages/cryo-design-tokens/index.mjs` |
 | 046 | Dark palette / Dunkle Palette | INITIAL | `packages/cryo-design-tokens/index.mjs` |
 | 047 | Light palette / Helle Palette | INITIAL | `packages/cryo-design-tokens/index.mjs` |
 | 048 | Contrast calculation / Kontrastberechnung | INITIAL | `packages/cryo-design-tokens/index.mjs` |
-| 049 | Component contracts / Komponentenverträge | OPEN | `packages/cryo-design-tokens/index.mjs` |
+| 049 | Component contracts / Komponentenverträge | INITIAL | `docs/component-contracts.md` |
 | 050 | Token serialization / Token-Export | INITIAL | `packages/cryo-design-tokens/index.mjs` |
 
 ## Motion and effects / Bewegung und Effekte
@@ -85,12 +85,12 @@ Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN`
 | 052 | Slide / Verschiebung | INITIAL | `packages/cryo-motion/index.css` |
 | 053 | Timing / Zeitsteuerung | INITIAL | `packages/cryo-motion/index.css` |
 | 054 | Reduced motion / Reduzierte Bewegung | INITIAL | `packages/cryo-motion/index.css` |
-| 055 | Transitions / Übergänge | OPEN | `packages/cryo-motion/index.css` |
+| 055 | Transitions / Übergänge | INITIAL | `packages/cryo-motion/index.css` |
 | 056 | Gradient backgrounds / Farbverläufe | INITIAL | `packages/cryo-motion/index.css` |
 | 057 | Neon borders / Neon-Ränder | INITIAL | `packages/cryo-motion/index.css` |
-| 058 | Glass effect / Glaseffekt | OPEN | `packages/cryo-motion/index.css` |
-| 059 | SVG morphing / SVG-Morphing | OPEN | `packages/cryo-motion/index.css` |
-| 060 | Performance measurement / Leistungsmessung | OPEN | `packages/cryo-motion/index.css` |
+| 058 | Glass effect / Glaseffekt | INITIAL | `packages/cryo-css-core/index.css` |
+| 059 | SVG morphing / SVG-Morphing | INITIAL | `studio/advanced.mjs` |
+| 060 | Performance measurement / Leistungsmessung | CONFIGURED | `studio/advanced.mjs` |
 
 ## Studio apps / Studio-Anwendungen
 
@@ -120,7 +120,7 @@ Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN`
 | 077 | Portfolio / Portfolio | INITIAL | `studio/index.html` |
 | 078 | Product template / Produktvorlage | INITIAL | `studio/index.html` |
 | 079 | Accessibility inspector / Barrierefreiheitsprüfung | INITIAL | `studio/index.html` |
-| 080 | Mobile review / Mobile Prüfung | OPEN | `studio/index.html` |
+| 080 | Mobile review / Mobile Prüfung | CONFIGURED | `tests/browser.mjs` |
 
 ## Agents & docs / Agenten & Dokumentation
 
@@ -135,7 +135,7 @@ Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN`
 | 087 | QA agent / QA-Agent | INITIAL | `AGENTS.md` |
 | 088 | Documentation agent / Dokumentationsagent | INITIAL | `AGENTS.md` |
 | 089 | Release agent / Release-Agent | INITIAL | `AGENTS.md` |
-| 090 | Bilingual review / Zweisprachige Prüfung | OPEN | `AGENTS.md` |
+| 090 | Bilingual review / Zweisprachige Prüfung | CONFIGURED | `docs/release-evidence.md` |
 
 ## Verification and release / Prüfung und Release
 
@@ -146,9 +146,10 @@ Status: `INITIAL` = corresponding initial feature or documented contract; `OPEN`
 | 093 | Syntax checks / Syntaxprüfung | INITIAL | `.github/workflows/ci.yml` |
 | 094 | Link checks / Linkprüfung | INITIAL | `.github/workflows/ci.yml` |
 | 095 | HTTP smoke / HTTP-Kurztest | INITIAL | `.github/workflows/ci.yml` |
-| 096 | Browser keyboard review / Browser-Tastaturprüfung | OPEN | `.github/workflows/ci.yml` |
-| 097 | Cross-browser tests / Browserübergreifende Tests | OPEN | `.github/workflows/ci.yml` |
-| 098 | Visual regression / Visuelle Regression | OPEN | `.github/workflows/ci.yml` |
+| 096 | Browser keyboard review / Browser-Tastaturprüfung | CONFIGURED | `tests/browser.mjs` |
+| 097 | Cross-browser tests / Browserübergreifende Tests | CONFIGURED | `.github/workflows/browser.yml` |
+| 098 | Visual regression / Visuelle Regression | CONFIGURED | `docs/release-evidence.md` |
 | 099 | Pages deployment / Pages-Bereitstellung | INITIAL | `.github/workflows/ci.yml` |
-| 100 | Release evidence / Release-Nachweis | OPEN | `.github/workflows/ci.yml` |
+| 100 | Release evidence / Release-Nachweis | CONFIGURED | `docs/release-evidence.md` |
+
 

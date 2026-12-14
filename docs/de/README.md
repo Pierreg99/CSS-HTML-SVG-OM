@@ -23,3 +23,8 @@ Installiere Node.js ab Version 22. Führe im Repository `npm test`, `npm run che
 ## Prüfung
 
 Führe die Tests aus und prüfe Fokusreihenfolge, Layout bei 320 Pixeln, reduzierte Bewegung und Tastaturbedienung manuell. Der Kontrastprüfer bewertet nur ein Farbpaar, keine vollständige WCAG-Konformität. Pages benötigt Konfiguration und einen manuellen Workflow-Aufruf auf main. Veröffentlichung erst nach Prüfung der CI und offenen Phasen.
+
+## Erweiterte Labore
+
+[Erweiterte CSS- und SVG-Demo](../../studio/advanced.html) · [Komponentenverträge](../component-contracts.md) · [Freigabenachweise](../release-evidence.md). Lokale Browserprüfung: `npm install --no-save --package-lock=false playwright@1.58.2`, `npx playwright install`, `node tests/browser.mjs`. Screenshots sind noch keine historischen Referenzbilder.
+

@@ -42,3 +42,9 @@ Six reusable packages: [CSS](packages/cryo-css-core/index.css), [HTML](packages/
 ## Deutsch
 
 Ein lokales, frameworkfreies Labor für semantisches HTML, moderne CSS-Layouts, SVG, Designsysteme und barrierearme Oberflächen. [Deutsche Anleitung](docs/de/README.md).
+
+## Advanced engineering / Erweiterte Entwicklung
+
+[Flexbox, container queries and SVG effects](studio/advanced.html) · [Component contracts](docs/component-contracts.md) · [Release evidence](docs/release-evidence.md) · [Browser CI](.github/workflows/browser.yml).
+
+The advanced lab includes a synchronous DOM timing sample. Browser screenshots and deterministic repeat checks are configured; historical baselines, full accessibility validation and real release evidence remain review gates.

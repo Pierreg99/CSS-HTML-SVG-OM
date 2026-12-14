@@ -1,1 +1,7 @@
 @keyframes cryo-pulse{50%{transform:scale(1.08);opacity:.65}} @keyframes cryo-slide{50%{transform:translateX(24px)}} .pulse{animation:cryo-pulse var(--duration,1.5s) ease-in-out infinite} .slide{animation:cryo-slide var(--duration,1.5s) ease-in-out infinite} @media(prefers-reduced-motion:reduce){.pulse,.slide{animation:none!important} *,*::before,*::after{scroll-behavior:auto!important}}
+
+@media(prefers-reduced-motion:no-preference){.motion-transition{transition:transform 180ms ease,opacity 180ms ease}.motion-transition:hover,.motion-transition:focus-visible{transform:translateY(-3px)}}
+@keyframes cryo-morph{0%,100%{border-radius:20%}50%{border-radius:50%}}
+.morph{animation:cryo-morph 2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.morph{animation:none}.motion-transition{transition:none}}
+
