@@ -72,6 +72,13 @@ try{
    const vectorDownload=page.waitForEvent('download');await page.locator('#svg').click();
    assert.equal((await vectorDownload).suggestedFilename(),'cryo-composition.svg');
    item.audits.composer=await audit(page);await capture(page,name+'-composer');
+   await page.goto(root+'/studio/bezier.html');
+   await page.locator('#p1-0').fill('100');assert.match(await page.locator('#source').inputValue(),/C 100 10/);
+   await page.locator('#columns').fill('2');assert.match(await page.locator('#css-source').inputValue(),/\/ 2/);
+   await page.locator('#layout-preview summary').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('#layout-preview details').getAttribute('open'),'');
+   const curveDownload=page.waitForEvent('download');await page.locator('#export').click();assert.equal((await curveDownload).suggestedFilename(),'cryo-bezier.svg');
+   item.audits.bezier=await audit(page);await capture(page,name+'-bezier');
+   for(const width of [320,768,1280]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'bezier overflow '+width);}
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
    item.status='passed';

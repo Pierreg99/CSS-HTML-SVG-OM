@@ -1,0 +1,3 @@
+import {element} from './index.mjs';
+export function disclosure(doc,title,body){if(typeof title!=='string'||typeof body!=='string')throw new TypeError('Expected text');return element(doc,'details',{class:'tile'},[element(doc,'summary',{},[title]),element(doc,'p',{},[body])]);}
+export function metricCard(doc,label,value,max=100){if(typeof label!=='string'||!Number.isFinite(value)||!Number.isFinite(max)||max<=0||value<0||value>max)throw new RangeError('Invalid metric');return element(doc,'article',{class:'tile'},[element(doc,'h3',{},[label]),element(doc,'p',{},[value+' / '+max]),element(doc,'progress',{value,max,'aria-label':label},[])]);}

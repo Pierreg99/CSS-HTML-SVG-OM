@@ -6,11 +6,22 @@
 
 [![Launch Studio](assets/banners/studio-index-html.svg)](studio/index.html) [![Masterclass](assets/banners/masterclass-README-md.svg)](masterclass/README.md) [![Deutsch](assets/banners/docs-de-README-md.svg)](docs/de/README.md) [![English](assets/banners/docs-en-README-md.svg)](docs/en/README.md) [![100 Phases](assets/banners/-cryo-missions-100-phases-md.svg)](.cryo/missions/100-phases.md) [![Agent Profiles](assets/banners/AGENTS-md.svg)](AGENTS.md)
 
+[![Bézier & Layout Studio](assets/banners/bezier-studio.svg)](studio/bezier.html) [![Vector Composer](assets/banners/vector-composer.svg)](studio/composer.html)
+
+| Engineering cockpit | Code & learning |
+| --- | --- |
+| [Bézier editor + CSS layout](studio/bezier.html) | [Bilingual practical lesson](masterclass/bezier-layout.md) |
+| [Vector Composer](studio/composer.html) | [SVG engine](packages/cryo-svg-engine/composer.mjs) |
+| [Component widgets](packages/cryo-html-components/widgets.mjs) | [CSS generator](packages/cryo-css-core/layout.mjs) |
+| [100-phase source audit](.cryo/missions/phase-audit-v4.md) | [Release gates](docs/release-evidence.md) |
+
 ## Start / Schnellstart
 
 Requires Node.js 22+ for verification and local serving. No runtime npm dependencies.
 ```sh
 npm test
+npm run check
+npm run build
 npm start
 ```
 Open http://localhost:4173/studio/ . The HTML link above is repository source; use the local server for the running application.
@@ -62,3 +73,9 @@ Build static output with `npm run build`. Browser CI pins Ubuntu 24.04 and produ
 Layer-based SVG composition with bounded history and JSON round trip. / Ebenenbasierter SVG-Editor mit begrenzter Historie und JSON-Rundlauf.
 
 [Guide DE/EN](docs/vector-composer.md) · [Masterclass exercise](masterclass/vector-composition.md) · [Unit tests](tests/composer.test.mjs). Open http://localhost:4173/studio/composer.html after npm start. This is a source link, not a deployed service.
+
+## Bézier & Layout Studio / Kurven- und Layoutstudio
+
+Edit a single cubic curve with pointer handles or numerical keyboard controls; export SVG. Generate responsive CSS and preview native disclosure and metric components. / Eine kubische Kurve per Zeiger oder Zahlenfeldern bearbeiten, SVG exportieren, responsives CSS erzeugen und native Komponenten ausprobieren.
+
+[Studio](studio/bezier.html) · [DE/EN lesson](masterclass/bezier-layout.md) · [Unit tests](tests/bezier-layout.test.mjs). No live deployment is asserted. Multi-segment editing and manual acceptance remain open.

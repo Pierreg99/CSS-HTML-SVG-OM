@@ -18,6 +18,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: npm run check
+      - run: npm run audit:phases
       - run: npm run build
       - name: Local HTTP smoke test
         run: |

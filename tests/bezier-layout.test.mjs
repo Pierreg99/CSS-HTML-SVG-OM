@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {defaultCurve,validateCurve,pathData,pointAt,splitCurve,curveSVG} from '../packages/cryo-svg-engine/bezier.mjs';
+import {gridCSS,gridStyle} from '../packages/cryo-css-core/layout.mjs';
+import {disclosure,metricCard} from '../packages/cryo-html-components/widgets.mjs';
+test('phase 032: cubic path and endpoints',()=>{const c=defaultCurve();assert.equal(pathData(c),'M 20 100 C 80 10 240 190 300 100');assert.deepEqual(pointAt(c,0),c.points[0]);assert.deepEqual(pointAt(c,1),c.points[3]);});
+test('phase 032: de Casteljau split preserves midpoint',()=>{const c=defaultCurve(),[a,b]=splitCurve(c,.5);assert.deepEqual(a.points[3],pointAt(c,.5));assert.deepEqual(a.points[3],b.points[0]);});
+test('phase 034: stroke bounds and color',()=>{for(const width of [0,21,Infinity,'4'])assert.throws(()=>validateCurve({...defaultCurve(),width}));assert.throws(()=>validateCurve({...defaultCurve(),color:'url(evil)'}));});
+test('phase 036: XML text escapes and rejects unsafe coordinates',()=>{const c={...defaultCurve(),title:'<script>&'};assert.match(curveSVG(c),/&lt;script&gt;&amp;/);assert.doesNotMatch(curveSVG(c),/<script>/);c.points[0][0]=NaN;assert.throws(()=>curveSVG(c));});
+test('phase 040: SVG source includes validated path',()=>assert.match(curveSVG(defaultCurve()),/d="M 20 100 C 80 10 240 190 300 100"/));
+test('phase 030: grid style and export agree',()=>{const o={columns:3,gap:16,minWidth:160};assert.ok(gridCSS(o).includes(gridStyle(o).gridTemplateColumns));assert.match(gridCSS(o),/gap: 16px/);for(const columns of [0,7,'3',2.5])assert.throws(()=>gridCSS({...o,columns}));assert.throws(()=>gridCSS({...o,gap:'0; color:red'}));});
+const doc={createElement:tag=>({tag,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},append(x){this.children.push(x);}}),createTextNode:text=>({text})};
+test('phase 049: component contracts use native semantics and text nodes',()=>{const d=disclosure(doc,'<script>','body');assert.equal(d.tag,'details');assert.equal(d.children[0].children[0].text,'<script>');const m=metricCard(doc,'Health',75);assert.equal(m.children[2].tag,'progress');assert.equal(m.children[2].attrs['aria-label'],'Health');assert.throws(()=>metricCard(doc,'bad',101));});
