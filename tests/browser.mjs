@@ -14,6 +14,13 @@ async function capture(page,name){
  const png=await page.screenshot({path:dir+'/'+name+'.png',animations:'disabled',caret:'hide',fullPage:true});
  evidence.screenshots[name]=createHash('sha256').update(png).digest('hex');
 }
+async function dragGrip(page,from,to){
+ const source=page.locator('[data-drag-node="'+from+'"]'),target=page.locator('#tree [data-node="'+to+'"]');
+ await source.scrollIntoViewIfNeeded();await target.scrollIntoViewIfNeeded();
+ const a=await source.boundingBox(),b=await target.boundingBox();assert.ok(a&&b,'drag endpoints visible');
+ await page.mouse.move(a.x+a.width/2,a.y+a.height/2);await page.mouse.down();
+ try{await page.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:12});await page.mouse.move(b.x+b.width/2+1,b.y+b.height/2);await page.mouse.move(b.x+b.width/2,b.y+b.height/2);}finally{await page.mouse.up();}
+}
 async function audit(page){
  await page.evaluate(axe);
  return page.evaluate(async()=>{
@@ -173,21 +180,23 @@ try{
    const neon=await page.locator('.neon').evaluate(e=>getComputedStyle(e).boxShadow);assert.notEqual(neon,'none');console.log('PASS browser phase 057 '+name);
    const glass=await page.locator('.glass').evaluate(e=>({supported:CSS.supports('backdrop-filter','blur(8px)'),filter:getComputedStyle(e).backdropFilter,background:getComputedStyle(e).backgroundColor}));assert.ok(glass.background&&glass.background!=='rgba(0, 0, 0, 0)');if(glass.supported)assert.equal(glass.filter,'blur(8px)');console.log('PASS browser phase 058 '+name);
    await page.goto(root+'/studio/workspace.html');
+   const headers=await page.request.get(root+'/studio/workspace.html');assert.equal(headers.status(),200);assert.match(headers.headers()['content-security-policy'],/object-src 'none'/);assert.equal(headers.headers()['x-content-type-options'],'nosniff');assert.equal((await page.request.post(root+'/studio/')).status(),405);assert.equal((await page.request.get(root+'/AGENTS.md')).status(),403);console.log('PASS browser phases 007 008 095 '+name);
    await page.locator('#save').waitFor();await page.waitForFunction(()=>!document.getElementById('save').disabled);
    await page.locator('#add-page').click();assert.equal(await page.locator('#page').inputValue(),'contact');
    await page.locator('#slug').fill('support');await page.locator('#page-title').fill('Support');await page.locator('#rename-page').click();assert.equal(await page.locator('#page').inputValue(),'support');
    page.once('dialog',d=>d.accept());await page.locator('#remove-page').click();assert.equal(await page.locator('#page').inputValue(),'index');assert.equal(await page.locator('#page option').count(),2);
+   await page.locator('#slug').fill('copy');await page.locator('#page-title').fill('Copy');await page.locator('#duplicate-page').click();assert.equal(await page.locator('#page').inputValue(),'copy');assert.equal(await page.locator('#tree [data-node]').count(),3);page.once('dialog',d=>d.accept());await page.locator('#remove-page').click();
    await page.locator('#page').selectOption('index');await page.locator('#tree [data-node=card]').click();
    await page.locator('#store-component').click();await page.locator('#insert-component').click();
    await page.locator('#root-drop').click();assert.equal(JSON.parse(await page.locator('#json').inputValue()).pages[0].nodes.find(n=>n.id==='component-1').parent,null);
    await page.locator('#parent').selectOption('group');await page.locator('#move').click();
    assert.equal(JSON.parse(await page.locator('#json').inputValue()).pages[0].nodes.find(n=>n.id==='component-1').parent,'group');
    // Exercise actual HTML drag/drop, not only the accessible move controls.
-   await page.locator('#tree [data-node=component-1]').dragTo(page.locator('#tree [data-node=welcome]'));
+   await dragGrip(page,'component-1','welcome');
    await page.waitForFunction(()=>JSON.parse(document.getElementById('json').value).pages[0].nodes.find(n=>n.id==='component-1').parent===null);
-   await page.locator('#tree [data-node=component-1]').dragTo(page.locator('#tree [data-node=group]'));
+   await dragGrip(page,'component-1','group');
    await page.waitForFunction(()=>JSON.parse(document.getElementById('json').value).pages[0].nodes.find(n=>n.id==='component-1').parent==='group');
-   assert.equal(await page.locator('#tree [data-node=component-1]').getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('#tree [data-node=component-1]').getAttribute('aria-pressed'),'true');console.log('PASS native workspace drag grip '+name);
    await page.locator('#track').click();await page.locator('#tree [data-node=welcome]').click();await page.locator('#delay').fill('600');await page.locator('#track').click();
    assert.equal(await page.locator('#track-lanes .lane').count(),2);
    await page.locator('#time').evaluate(e=>{e.value='600';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));});
@@ -217,7 +226,7 @@ try{
    console.log('PASS browser workspace ZIP bytes, nested drag/drop, geometry and concurrent IndexedDB '+name);
    for(const width of [320,768,1280]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'workspace overflow '+width);}
    const colors=await page.locator('#add-page').evaluate(e=>{const s=getComputedStyle(e);return {background:s.backgroundColor,color:s.color};});assert.equal(colors.background,'rgb(20, 43, 64)');assert.equal(colors.color,'rgb(237, 247, 255)');
-   await page.locator('#add-page').focus();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');assert.notEqual(await page.locator('#add-page').evaluate(e=>getComputedStyle(e).outlineStyle),'none');console.log('PASS browser phase 029 '+name);
+   await page.locator('#add-page').focus();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');assert.notEqual(await page.locator('#add-page').evaluate(e=>getComputedStyle(e).outlineStyle),'none');console.log('PASS browser phase 029 '+name);console.log('PASS browser phase 096 '+name);
    item.audits.workspace=await audit(page);await capture(page,name+'-workspace');
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');

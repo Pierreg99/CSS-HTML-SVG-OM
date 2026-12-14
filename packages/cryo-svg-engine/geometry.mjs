@@ -30,3 +30,5 @@ export function separateLayer(doc,index,anchor){
  const a={...l,points:l.points.slice(0,anchor*3+1)},b={...l,name:l.name.slice(0,73)+' part 2',points:l.points.slice(anchor*3)};
  d.layers.splice(index,1,a,b);return validateDocument(d);
 }
+
+export function reverseJoinLayers(doc,first,second){const d=validateDocument(doc);if(!Number.isInteger(second)||!d.layers[second]||first===second)throw new RangeError('Choose two different paths');const l=editable(d.layers[second]);l.points.reverse();d.layers[second]=l;return joinLayers(d,first,second);}
