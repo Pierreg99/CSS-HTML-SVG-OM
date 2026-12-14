@@ -12,3 +12,11 @@ test('SVG escapes markup and rejects unknown shapes and colors',()=>{const s=ico
 test('theme adapter writes CSS variables and safely handles unavailable storage',()=>{const values={};applyTheme({style:{setProperty:(k,v)=>values[k]=v}},'omega');assert.equal(values['--accent'],themes.omega.accent);assert.equal(readTheme({getItem:()=>null}),'cryo');assert.doesNotThrow(()=>saveTheme({setItem(){throw Error('disabled')}},'cryo'));});
 test('HTML factory rejects unsafe tags, event handlers and URL schemes',()=>{const fake={createElement:()=>({setAttribute(){},append(){}})};assert.throws(()=>element(fake,'script'));assert.throws(()=>element(fake,'button',{onclick:'bad'}));assert.throws(()=>element(fake,'a',{href:'javascript:alert(1)'}));});
 
+
+test('badge chooses contrasting text and CTA rejects unsafe targets',async()=>{
+ const {badgeSVG,markdownCTA}=await import('../packages/cryo-svg-engine/index.mjs');
+ assert.match(badgeSVG('Light','#ffffff'),/fill="#000000" font-family/);
+ assert.match(badgeSVG('Dark','#000000'),/fill="#ffffff" font-family/);
+ assert.equal(markdownCTA('Launch','docs/README.md'),'[![Launch](badge.svg)](docs/README.md)');
+ for(const target of ['../secret','javascript:alert(1)','https://example.com','a/../../b'])assert.throws(()=>markdownCTA('x',target));
+});

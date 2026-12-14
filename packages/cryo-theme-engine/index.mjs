@@ -1,6 +1,7 @@
 import {tokens} from '../cryo-design-tokens/index.mjs';
 export function applyTheme(element,name,radius=12,accent) {
  const t=tokens(name,radius,accent);
+ element.style.colorScheme=name==='light'?'light':'dark';
  for(const [key,value] of Object.entries(t)) element.style.setProperty('--'+key,value);
  return t;
 }
