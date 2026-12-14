@@ -1,0 +1,25 @@
+# Deutsche Engineering-Anleitung
+
+[Start](../../README.md) · [English](../en/README.md) · [Lehrplan](../../masterclass/README.md)
+
+Installiere Node.js ab Version 22. Führe im Repository `npm test`, `npm run check` und `npm start` aus. Öffne http://localhost:4173/studio/. Wähle ein Modul, ändere die Regler und kopiere oder exportiere den Quelltext. HTML- und SVG-Texte werden maskiert; nur vorgegebene SVG-Formen werden angezeigt. Führe keinen beliebigen eingefügten Code aus.
+
+## Labore
+
+- **HTML:** Semantische Elemente und Formulare.
+- **CSS:** Moderne Layouts und Gestaltung.
+- **SVG:** Vektorformen und Icons.
+- **Theme:** Design-Tokens und Farbsysteme.
+- **Motion:** Animationen mit reduzierter Bewegung.
+- **Components:** Komponentengalerie.
+- **Gradient:** Hintergrundgenerator.
+- **Layout:** Raster und responsive Layouts.
+- **Dashboard:** Kennzahlen-Vorschau.
+- **HUD:** Spielanzeigen.
+- **README:** Badge-Generator.
+- **Accessibility:** Farbkontrastprüfung.
+- **Templates:** Website-Vorlagen.
+
+## Prüfung
+
+Führe die Tests aus und prüfe Fokusreihenfolge, Layout bei 320 Pixeln, reduzierte Bewegung und Tastaturbedienung manuell. Der Kontrastprüfer bewertet nur ein Farbpaar, keine vollständige WCAG-Konformität. Pages benötigt Konfiguration und einen manuellen Workflow-Aufruf auf main. Veröffentlichung erst nach Prüfung der CI und offenen Phasen.
