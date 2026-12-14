@@ -90,3 +90,9 @@ DE: Websites visuell komponieren, Komponenten verschieben, Projekte lokal speich
 Seven component types including native details and quotes, responsive column spans, duplicate components, bounded undo/redo, previous saved revision recovery, portable design packs, eased timeline playback with pause and reduced-motion protection, and path mirroring/centering. Design packs exchange validated tokens and path documents without overwriting page content. [Workshop DE/EN](masterclass/project-upgrade.md) · [100-phase ledger v7](.cryo/missions/phase-audit-v7.md).
 
 DE: Sieben Komponententypen, Spaltenbreite, Duplizieren, Undo/Redo, vorherige lokale Speicherrevision, Design-Pakete, Easing und Wiedergabesteuerung sowie Spiegeln und Zentrieren von Pfaden. Die Einzelprüfung unterscheidet Quellcode, historische Testnachweise und neue ausstehende Prüfungen.
+
+## v8 — Site foundation / Website-Grundlage
+
+[![Project Studio](assets/banners/project-studio.svg)](studio/project.html)
+
+[DE/EN v8 workshop](masterclass/site-v8.md) · [Site API](packages/cryo-html-components/site.mjs) · [Tests](tests/site-v8.test.mjs). Multi-page HTML export, IndexedDB revision storage and multi-track sampling APIs. Visual integration and CI acceptance pending.

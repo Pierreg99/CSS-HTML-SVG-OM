@@ -1,0 +1,3 @@
+import {validateTimeline,sampleTimeline} from './timeline.mjs';
+export function validateTracks(tracks){if(!Array.isArray(tracks)||tracks.length>16)throw Error('Invalid tracks');const ids=new Set();return tracks.map(t=>{if(typeof t.id!=='string'||!/^[a-z][a-z0-9-]{0,31}$/.test(t.id)||ids.has(t.id))throw Error('Invalid track id');ids.add(t.id);if(!Number.isFinite(t.offset)||t.offset<0||t.offset>10000)throw Error('Invalid offset');return {id:t.id,offset:t.offset,timeline:validateTimeline(t.timeline)};});}
+export function sampleTracks(tracks,ms){if(!Number.isFinite(ms)||ms<0)throw Error('Invalid time');return validateTracks(tracks).map(t=>({id:t.id,...sampleTimeline(t.timeline,Math.max(0,Math.min(100,(ms-t.offset)/t.timeline.duration*100)))}));}
