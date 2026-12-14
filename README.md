@@ -54,3 +54,11 @@ The advanced lab includes a synchronous DOM timing sample. Browser screenshots a
 [Native form lab](examples/form.html) · [Review checklist](docs/review-checklist.md) · [Visual baseline procedure](tests/visual-baseline/README.md).
 
 Build static output with `npm run build`. Browser CI pins Ubuntu 24.04 and produces accessibility, viewport, export, screenshot and DOM-timing evidence. Approved historical visual baselines and manual release review remain separate gates. README module exports a generated SVG badge or a repository-relative Markdown CTA (export the SVG separately).
+
+## Vector Composer / Vektor-Editor
+
+[![Vector Composer](assets/banners/vector-composer.svg)](studio/composer.html)
+
+Layer-based SVG composition with bounded history and JSON round trip. / Ebenenbasierter SVG-Editor mit begrenzter Historie und JSON-Rundlauf.
+
+[Guide DE/EN](docs/vector-composer.md) · [Masterclass exercise](masterclass/vector-composition.md) · [Unit tests](tests/composer.test.mjs). Open http://localhost:4173/studio/composer.html after npm start. This is a source link, not a deployed service.
