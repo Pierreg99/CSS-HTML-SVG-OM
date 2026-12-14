@@ -90,3 +90,13 @@ DE: Websites visuell komponieren, Komponenten verschieben, Projekte lokal speich
 Seven component types including native details and quotes, responsive column spans, duplicate components, bounded undo/redo, previous saved revision recovery, portable design packs, eased timeline playback with pause and reduced-motion protection, and path mirroring/centering. Design packs exchange validated tokens and path documents without overwriting page content. [Workshop DE/EN](masterclass/project-upgrade.md) · [100-phase ledger v7](.cryo/missions/phase-audit-v7.md).
 
 DE: Sieben Komponententypen, Spaltenbreite, Duplizieren, Undo/Redo, vorherige lokale Speicherrevision, Design-Pakete, Easing und Wiedergabesteuerung sowie Spiegeln und Zentrieren von Pfaden. Die Einzelprüfung unterscheidet Quellcode, historische Testnachweise und neue ausstehende Prüfungen.
+
+## Workspace v8 / Website-Workspace
+
+[![Workspace v8](assets/banners/workspace-v8.svg)](studio/workspace.html)
+
+Multi-page static website builder, nested component trees with drag-and-drop and keyboard move controls, reusable design library, local IndexedDB revisions, independent per-component animation tracks, exact cubic Bézier bounds, endpoint joining and path closure, standalone ZIP export containing all pages, shared CSS, SVG and editable JSON. Preview remains sandboxed. The existing Project Studio remains available.
+
+DE: Mehrseitiger Website-Workspace mit verschachtelten Komponenten, lokaler Versionshistorie, Designbibliothek, getrennten Animationsspuren und vollständigem statischem ZIP-Export. Keine Cloud-Synchronisation oder beliebiger HTML-Import.
+
+[Workshop DE/EN](masterclass/workspace-v8.md) · [Phase evidence v8](.cryo/missions/phase-audit-v8.md) · [Workspace tests](tests/workspace.test.mjs).

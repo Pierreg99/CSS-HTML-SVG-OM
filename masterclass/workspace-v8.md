@@ -1,0 +1,24 @@
+# Workspace v8 — practical masterclass / Praxis-Masterclass
+
+## EN
+1. Run npm start and open http://localhost:4173/studio/workspace.html. Add a page with a unique lowercase slug. Each exported page links to all other pages.
+2. Select a group and add a card. Drag a leaf onto a group to nest it, or use the destination group selector and move buttons. Cycles, invalid parents and excessive depth are rejected.
+3. Save a leaf to the design library and insert a copy on another page. Export/import library JSON to share tokens, vector document and reusable leaves without replacing the pages.
+4. Assign a timeline to a component; assign another timeline to a second component with a delay. Use the global time slider to inspect track values and release the slider for a scrubbed preview. Replay CSS animations respects reduced motion.
+5. Save a named workspace twice. Reload and load it from IndexedDB. Restore a previous revision into the editor; save to create a new revision. Ten prior revisions are retained.
+6. Import a Path Studio document. Close the first path, or join the first two if their endpoint, stroke and visibility match. Exact cubic curve bounds exclude off-curve control-point extremes. This is not a general boolean geometry engine.
+7. Download the website ZIP, extract into a folder, open index.html and check navigation. The archive includes every page, style.css, artwork.svg and workspace.json. No server runtime is necessary for the exported static site.
+
+## DE
+1. Starte npm start und öffne http://localhost:4173/studio/workspace.html. Ergänze eine Seite mit eindeutigem kleingeschriebenem Slug. Jede exportierte Seite verlinkt alle übrigen.
+2. Wähle eine Gruppe und ergänze eine Karte. Ziehe eine Komponente auf eine Gruppe oder nutze Zielgruppenauswahl und Verschiebeschaltflächen. Zyklen, ungültige Eltern und zu tiefe Verschachtelung werden abgewiesen.
+3. Speichere eine einzelne Komponente in der Designbibliothek und füge eine Kopie auf einer anderen Seite ein. Exportiere/importiere die Bibliothek als JSON, um Tokens, Vektor und wiederverwendbare Komponenten ohne Überschreiben der Seiten auszutauschen.
+4. Weise zwei Komponenten getrennte Animationsspuren mit unterschiedlichen Verzögerungen zu. Prüfe Werte mit dem globalen Zeitregler und lasse ihn für eine zeitpunktgenaue Vorschau los. CSS-Wiedergabe respektiert reduzierte Bewegung.
+5. Speichere einen benannten Workspace zweimal. Lade ihn nach Browserneustart aus IndexedDB. Stelle eine Vorversion im Editor wieder her; erneutes Speichern erzeugt eine neue Revision. Zehn Vorversionen bleiben erhalten.
+6. Importiere ein Path-Studio-Dokument. Schließe den ersten Pfad oder verbinde die ersten beiden bei übereinstimmenden Endpunkten, Kontur und Sichtbarkeit. Exakte kubische Kurvengrenzen schließen außerhalb der Kurve liegende Kontrollpunkte aus. Keine allgemeine boolesche Geometrie-Engine.
+7. Exportiere ZIP, entpacke und öffne index.html. Prüfe Navigation und CSS. Das Archiv enthält alle Seiten, style.css, artwork.svg und workspace.json. Die exportierte statische Website benötigt keine Server-Runtime.
+
+## Limits / Grenzen
+12 pages, 64 components per page, four parent levels, 32 independent tracks, 24 reusable leaves, 10 previous IndexedDB revisions, uncompressed ZIP. No cloud synchronization, arbitrary HTML import or general polygon boolean operations. / Keine Cloud-Synchronisierung, beliebiger HTML-Import oder allgemeinen booleschen Polygonoperationen. Browser storage can be cleared; keep JSON and ZIP backups.
+
+[Workspace](../studio/workspace.html) · [Tests](../tests/workspace.test.mjs) · [Phase evidence](../.cryo/missions/phase-audit-v8.md).

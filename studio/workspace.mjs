@@ -1,4 +1,4 @@
-import {kinds,defaultWorkspace,validateWorkspace,parseWorkspace,addPage,addNode,moveNode,updateNode,removeNode,storeComponent,insertComponent,setTrack,sampleTracks,pageHTML,websiteFiles} from '../packages/cryo-html-components/workspace.mjs';
+import {kinds,defaultWorkspace,validateWorkspace,parseWorkspace,addPage,addNode,moveNode,updateNode,removeNode,storeComponent,insertComponent,setTrack,sampleTracks,pageHTML,websiteFiles,removeTrack,designLibrary,importDesignLibrary,scrubHTML} from '../packages/cryo-html-components/workspace.mjs';
 import {openWorkspaceDB,saveWorkspace,loadWorkspace,listWorkspaces,revisionWorkspace} from '../packages/cryo-html-components/workspace-storage.mjs';
 import {zipFiles} from '../packages/cryo-html-components/zip.mjs';
 import {defaultTimeline} from '../packages/cryo-motion/timeline.mjs';
@@ -21,8 +21,8 @@ function render(){
  opts($('parent'),[['','Root'],...current().nodes.filter(n=>n.kind==='group'&&n.id!==selected).map(n=>[n.id,n.title])],n?.parent??'');
  for(const id of ['apply-node','move','root-drop','earlier','later','remove','track'])$(id).disabled=!n;
  $('store-component').disabled=!n||n.kind==='group';opts($('library'),w.library.map(n=>[n.id,n.title]),$('library').value);$('insert-component').disabled=!w.library.length;
- const t=w.tracks.find(t=>t.page===page&&t.target===selected);$('timeline').value=JSON.stringify(t?.timeline??defaultTimeline(),null,2);$('delay').value=t?.delay??0;
- $('preview').srcdoc=pageHTML(w,page,true);$('tokens').value=JSON.stringify(w.tokens,null,2);$('vector').value=JSON.stringify(w.vector,null,2);$('json').value=JSON.stringify(w,null,2);$('bounds').value=w.vector.layers.length?JSON.stringify(curveBounds(w.vector.layers[0])):'No paths';samples();
+ const t=w.tracks.find(t=>t.page===page&&t.target===selected);$('remove-track').disabled=!t;$('timeline').value=JSON.stringify(t?.timeline??defaultTimeline(),null,2);$('delay').value=t?.delay??0;
+ $('preview').srcdoc=pageHTML(w,page,true);$('tokens').value=JSON.stringify(w.tokens,null,2);$('vector').value=JSON.stringify(w.vector,null,2);$('json').value=JSON.stringify(w,null,2);$('library-json').value=JSON.stringify(designLibrary(w),null,2);$('bounds').value=w.vector.layers.length?JSON.stringify(curveBounds(w.vector.layers[0])):'No paths';samples();
 }
 function edit(fn){try{w=validateWorkspace(fn(w));render();status('Updated.');}catch(e){status(e.message);}}
 const on=(id,fn)=>$(id).addEventListener('click',fn);
@@ -42,7 +42,12 @@ $('tree').addEventListener('dragend',()=>drag=null);
 on('store-component',()=>edit(v=>storeComponent(v,page,selected,$('library-id').value)));
 on('insert-component',()=>edit(v=>{const id=fresh(),next=insertComponent(v,page,$('library').value,id,active()?.kind==='group'?selected:active()?.parent??null);selected=id;return next;}));
 on('track',()=>edit(v=>setTrack(v,page,selected,JSON.parse($('timeline').value),$('delay').valueAsNumber)));
+on('remove-track',()=>edit(v=>removeTrack(v,page,selected)));
+on('replay',()=>{$('preview').srcdoc=pageHTML(w,page,true);});
+$('time').addEventListener('change',()=>{$('preview').srcdoc=scrubHTML(w,page,Number($('time').value));});
 $('time').addEventListener('input',samples);
+on('import-library',()=>edit(v=>importDesignLibrary(v,$('library-json').value)));
+on('export-library',()=>download(JSON.stringify(designLibrary(w),null,2),'cryo-design-library.json','application/json'));
 on('import-tokens',()=>edit(v=>({...v,tokens:parseTokens($('tokens').value)})));
 on('import-vector',()=>edit(v=>({...v,vector:parseDocument($('vector').value)})));
 on('close-path',()=>edit(v=>{const d=validateWorkspace(v);if(!d.vector.layers[0])throw Error('No path');d.vector.layers[0]=closeLayer(d.vector.layers[0]);return d;}));
