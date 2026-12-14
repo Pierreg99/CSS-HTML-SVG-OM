@@ -21,3 +21,12 @@ export function curveBounds(layer){
  for(let i=0;i<l.points.length-1;i+=3)for(let k=0;k<2;k++){const p=l.points.slice(i,i+4).map(q=>q[k]);for(const t of [0,1,...extrema(p).filter(t=>t>0&&t<1)])values[k].push(cubic(p,t));}
  return {left:Math.min(...values[0]),right:Math.max(...values[0]),top:Math.min(...values[1]),bottom:Math.max(...values[1])};
 }
+
+export function separateLayer(doc,index,anchor){
+ const d=validateDocument(doc);
+ if(!Number.isInteger(index)||!d.layers[index])throw new RangeError('Choose an existing layer');
+ const l=editable(d.layers[index]),segments=(l.points.length-1)/3;
+ if(!Number.isInteger(anchor)||anchor<1||anchor>=segments)throw new RangeError('Choose an interior anchor');
+ const a={...l,points:l.points.slice(0,anchor*3+1)},b={...l,name:l.name.slice(0,73)+' part 2',points:l.points.slice(anchor*3)};
+ d.layers.splice(index,1,a,b);return validateDocument(d);
+}

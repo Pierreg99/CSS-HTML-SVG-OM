@@ -4,7 +4,7 @@ import {zipFiles} from '../packages/cryo-html-components/zip.mjs';
 import {defaultTimeline} from '../packages/cryo-motion/timeline.mjs';
 import {parseTokens} from '../packages/cryo-design-tokens/studio.mjs';
 import {parseDocument} from '../packages/cryo-svg-engine/path-scene.mjs';
-import {closeLayer,joinLayers,curveBounds} from '../packages/cryo-svg-engine/geometry.mjs';
+import {closeLayer,joinLayers,curveBounds,separateLayer} from '../packages/cryo-svg-engine/geometry.mjs';
 const $=id=>document.getElementById(id);
 let w=defaultWorkspace(),page='index',selected='welcome',drag=null,db=null,record=null,serial=0;
 const status=s=>$('status').textContent=s;
@@ -39,7 +39,7 @@ function adjacent(delta){edit(v=>{const n=active(),siblings=current().nodes.filt
 on('earlier',()=>adjacent(-1));on('later',()=>adjacent(1));
 $('tree').addEventListener('dragstart',e=>{const b=e.target.closest('[data-node]');if(!b)return;drag=b.dataset.node;e.dataTransfer.setData('text/plain',drag);e.dataTransfer.effectAllowed='move';});
 $('tree').addEventListener('dragover',e=>{if(drag!==null)e.preventDefault();});
-$('tree').addEventListener('drop',e=>{e.preventDefault();const b=e.target.closest('[data-node]'),from=drag;drag=null;if(!b||!from||from===b.dataset.node)return;const n=current().nodes.find(n=>n.id===b.dataset.node);edit(v=>moveNode(v,page,from,n.kind==='group'?n.id:n.parent,n.kind==='group'?null:n.id));});
+$('tree').addEventListener('drop',e=>{e.preventDefault();const b=e.target.closest('[data-node]'),from=drag;drag=null;if(!b||!from||from===b.dataset.node)return;const n=current().nodes.find(n=>n.id===b.dataset.node);edit(v=>{const next=moveNode(v,page,from,n.kind==='group'?n.id:n.parent,n.kind==='group'?null:n.id);selected=from;return next;});});
 $('tree').addEventListener('dragend',()=>drag=null);
 on('store-component',()=>edit(v=>storeComponent(v,page,selected,$('library-id').value)));
 on('insert-component',()=>edit(v=>{const id=fresh(),next=insertComponent(v,page,$('library').value,id,active()?.kind==='group'?selected:active()?.parent??null);selected=id;return next;}));
@@ -52,6 +52,7 @@ on('import-library',()=>edit(v=>importDesignLibrary(v,$('library-json').value)))
 on('export-library',()=>download(JSON.stringify(designLibrary(w),null,2),'cryo-design-library.json','application/json'));
 on('import-tokens',()=>edit(v=>({...v,tokens:parseTokens($('tokens').value)})));
 on('import-vector',()=>edit(v=>({...v,vector:parseDocument($('vector').value)})));
+on('separate-path',()=>edit(v=>({...v,vector:separateLayer(v.vector,0,$('split-anchor').valueAsNumber)})));
 on('close-path',()=>edit(v=>{const d=validateWorkspace(v);if(!d.vector.layers[0])throw Error('No path');d.vector.layers[0]=closeLayer(d.vector.layers[0]);return d;}));
 on('join-path',()=>edit(v=>({...v,vector:joinLayers(v.vector,0,1)})));
 on('import',()=>edit(()=>parseWorkspace($('json').value)));

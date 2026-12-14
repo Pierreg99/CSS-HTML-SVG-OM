@@ -165,6 +165,13 @@ try{
    await page.locator('select[name=motion]').selectOption('slide');assert.equal(await page.locator('#preview .motion-orb').evaluate(e=>getComputedStyle(e).animationName),'cryo-slide');console.log('PASS browser phase 052 '+name);
    const cssDownload=page.waitForEvent('download');await page.locator('#download').click();assert.equal((await cssDownload).suggestedFilename(),'cryo-motion.css');console.log('PASS browser phase 070 '+name);
    await page.emulateMedia({reducedMotion:'reduce'});
+   await page.getByRole('button',{name:'Theme',exact:true}).click();
+   await page.locator('select[name=theme]').selectOption('omega');
+   assert.equal(await page.locator('html').evaluate(e=>getComputedStyle(e).getPropertyValue('--background').trim()),'#1c102c');
+   console.log('PASS browser phases 023 065 '+name);
+   await page.goto(root+'/studio/advanced.html');
+   const neon=await page.locator('.neon').evaluate(e=>getComputedStyle(e).boxShadow);assert.notEqual(neon,'none');console.log('PASS browser phase 057 '+name);
+   const glass=await page.locator('.glass').evaluate(e=>({supported:CSS.supports('backdrop-filter','blur(8px)'),filter:getComputedStyle(e).backdropFilter,background:getComputedStyle(e).backgroundColor}));assert.ok(glass.background&&glass.background!=='rgba(0, 0, 0, 0)');if(glass.supported)assert.equal(glass.filter,'blur(8px)');console.log('PASS browser phase 058 '+name);
    await page.goto(root+'/studio/workspace.html');
    await page.locator('#save').waitFor();await page.waitForFunction(()=>!document.getElementById('save').disabled);
    await page.locator('#add-page').click();assert.equal(await page.locator('#page').inputValue(),'contact');
@@ -175,15 +182,39 @@ try{
    await page.locator('#root-drop').click();assert.equal(JSON.parse(await page.locator('#json').inputValue()).pages[0].nodes.find(n=>n.id==='component-1').parent,null);
    await page.locator('#parent').selectOption('group');await page.locator('#move').click();
    assert.equal(JSON.parse(await page.locator('#json').inputValue()).pages[0].nodes.find(n=>n.id==='component-1').parent,'group');
+   // Exercise actual HTML drag/drop, not only the accessible move controls.
+   await page.locator('#tree [data-node=component-1]').dragTo(page.locator('#tree [data-node=welcome]'));
+   await page.waitForFunction(()=>JSON.parse(document.getElementById('json').value).pages[0].nodes.find(n=>n.id==='component-1').parent===null);
+   await page.locator('#tree [data-node=component-1]').dragTo(page.locator('#tree [data-node=group]'));
+   await page.waitForFunction(()=>JSON.parse(document.getElementById('json').value).pages[0].nodes.find(n=>n.id==='component-1').parent==='group');
+   assert.equal(await page.locator('#tree [data-node=component-1]').getAttribute('aria-pressed'),'true');
    await page.locator('#track').click();await page.locator('#tree [data-node=welcome]').click();await page.locator('#delay').fill('600');await page.locator('#track').click();
    assert.equal(await page.locator('#track-lanes .lane').count(),2);
+   await page.locator('#time').evaluate(e=>{e.value='600';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));});
+   assert.match(await page.locator('#samples').textContent(),/index\/component-1: 10.0px/);
+   assert.match(await page.locator('#samples').textContent(),/index\/welcome: 0.0px/);
+   await page.waitForFunction(()=>document.getElementById('preview').srcdoc.includes('animation:none!important;transform:translateX(10px)'));
+   const originalVector=JSON.parse(await page.locator('#vector').inputValue());
+   await page.locator('#separate-path').click();assert.equal(JSON.parse(await page.locator('#vector').inputValue()).layers.length,2);
+   await page.locator('#join-path').click();assert.deepEqual(JSON.parse(await page.locator('#vector').inputValue()),originalVector);
+   // Independent transactions must serialize even when initiated together.
+   const race=await page.evaluate(async()=>{const {openWorkspaceDB,saveWorkspace,loadWorkspace}=await import('/packages/cryo-html-components/workspace-storage.mjs');const {defaultWorkspace}=await import('/packages/cryo-html-components/workspace.mjs');const db=await openWorkspaceDB();try{const w=defaultWorkspace();const revisions=await Promise.all([saveWorkspace(db,'CI race',{...w,title:'A'}),saveWorkspace(db,'CI race',{...w,title:'B'})]);const result=await loadWorkspace(db,'CI race');return {revisions,revision:result.revision,history:result.history.length};}finally{db.close();}});
+   assert.deepEqual(race,{revisions:[1,2],revision:2,history:1});
+
    await page.locator('#name').fill('CI workspace');await page.locator('#save').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Saved revision 1.');
    await page.locator('#node-title').fill('Changed');await page.locator('#apply-node').click();await page.locator('#save').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Saved revision 2.');
    await page.reload();await page.waitForFunction(()=>!document.getElementById('load').disabled);
-   await page.locator('#load').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Loaded revision 2.');
+   await page.locator('#saved').selectOption('CI workspace');await page.locator('#load').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Loaded revision 2.');
    await page.locator('#revision').selectOption('1');await page.locator('#restore').click();await page.waitForFunction(()=>document.getElementById('status').textContent.includes('Revision restored'));
    assert.equal(JSON.parse(await page.locator('#json').inputValue()).pages[0].nodes.find(n=>n.id==='welcome').title,'Welcome');
    const archive=page.waitForEvent('download');await page.locator('#export').click();const zip=await archive;assert.equal(zip.suggestedFilename(),'cryo-website.zip');assert.equal(await zip.failure(),null);
+   const archiveBytes=await readFile(await zip.path());const view=new DataView(archiveBytes.buffer,archiveBytes.byteOffset,archiveBytes.byteLength);let offset=0;const actual={};
+   const {crc32}=await import('../packages/cryo-html-components/zip.mjs');
+   while(view.getUint32(offset,true)===0x04034b50){const size=view.getUint32(offset+18,true),len=view.getUint16(offset+26,true),extra=view.getUint16(offset+28,true),entry=archiveBytes.subarray(offset+30,offset+30+len).toString('utf8'),start=offset+30+len+extra,data=archiveBytes.subarray(start,start+size);assert.equal(crc32(data),view.getUint32(offset+14,true));actual[entry]=data.toString('utf8');offset=start+size;}
+   assert.deepEqual(Object.keys(actual).sort(),['about.html','artwork.svg','index.html','style.css','workspace.json']);
+   assert.match(actual['index.html'],/href="about.html"/);assert.match(actual['about.html'],/href="index.html"/);assert.equal(JSON.parse(actual['workspace.json']).tracks.length,2);assert.match(actual['style.css'],/cryo-track-1/);
+   assert.equal(view.getUint32(archiveBytes.length-22,true),0x06054b50);
+   console.log('PASS browser workspace ZIP bytes, nested drag/drop, geometry and concurrent IndexedDB '+name);
    for(const width of [320,768,1280]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'workspace overflow '+width);}
    const colors=await page.locator('#add-page').evaluate(e=>{const s=getComputedStyle(e);return {background:s.backgroundColor,color:s.color};});assert.equal(colors.background,'rgb(20, 43, 64)');assert.equal(colors.color,'rgb(237, 247, 255)');
    await page.locator('#add-page').focus();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');assert.notEqual(await page.locator('#add-page').evaluate(e=>getComputedStyle(e).outlineStyle),'none');console.log('PASS browser phase 029 '+name);

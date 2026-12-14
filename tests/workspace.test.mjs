@@ -5,7 +5,7 @@ import {nextRevision,revisionWorkspace} from '../packages/cryo-html-components/w
 import {zipFiles,crc32} from '../packages/cryo-html-components/zip.mjs';
 import {defaultTimeline} from '../packages/cryo-motion/timeline.mjs';
 import {defaultLayer,defaultDocument} from '../packages/cryo-svg-engine/path-scene.mjs';
-import {joinLayers,closeLayer,curveBounds} from '../packages/cryo-svg-engine/geometry.mjs';
+import {joinLayers,closeLayer,curveBounds,separateLayer} from '../packages/cryo-svg-engine/geometry.mjs';
 import {iconSVG,badgeSVG,svgImageURL,markdownCTA} from '../packages/cryo-svg-engine/index.mjs';
 import {applyTheme} from '../packages/cryo-theme-engine/index.mjs';
 import {themes,contrast} from '../packages/cryo-design-tokens/index.mjs';
@@ -27,3 +27,5 @@ test('complete archive contains every page, CSS, SVG and source JSON',()=>{const
 test('exact Bézier bounds, path closure and joining',()=>{const l={...defaultLayer(),points:[[0,0],[0,100],[100,100],[100,0]]};assert.deepEqual(curveBounds(l),{left:0,right:100,top:0,bottom:75});const closed=closeLayer(l);assert.deepEqual(closed.points[0],closed.points.at(-1));const b={...l,name:'Second',points:[[100,0],[120,20],[150,20],[160,0]]};const d=joinLayers({...defaultDocument(),layers:[l,b]},0,1);assert.equal(d.layers.length,1);assert.equal(d.layers[0].points.length,7);assert.throws(()=>joinLayers({...defaultDocument(),layers:[l,l]},0,1));assert.throws(()=>closeLayer({...l,locked:true}));});
 
 test('page lifecycle preserves track references and rejects unsafe changes',()=>{let w=setTrack(defaultWorkspace(),'about','story');const renamed=renamePage(w,'about','team','Our team');assert.equal(renamed.tracks[0].page,'team');assert.match(pageHTML(renamed,'index'),/href="team.html"/);assert.ok(!Object.hasOwn(websiteFiles(renamed),'about.html'));assert.throws(()=>renamePage(w,'about','index','Duplicate'));assert.throws(()=>renamePage(w,'index','home','Home'));assert.throws(()=>removePage(w,'index'));const removed=removePage(renamed,'team');assert.equal(removed.pages.length,1);assert.equal(removed.tracks.length,0);assert.equal(w.pages[1].slug,'about');});
+
+test('split at shared anchor then join preserves exact cubic control points',()=>{const d=defaultDocument(),v=separateLayer(d,0,1);assert.equal(v.layers.length,2);assert.deepEqual(v.layers[0].points.at(-1),v.layers[1].points[0]);assert.deepEqual(joinLayers(v,0,1),d);assert.throws(()=>separateLayer(d,0,0));assert.throws(()=>separateLayer(d,0,2));assert.throws(()=>separateLayer({...d,layers:[{...d.layers[0],locked:true}]},0,1));});
