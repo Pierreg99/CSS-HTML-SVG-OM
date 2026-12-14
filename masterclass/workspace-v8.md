@@ -38,3 +38,11 @@ EN: Separate the first vector path at interior anchor 1, inspect the two resulti
 DE: Trenne den ersten Vektorpfad am inneren Anker 1 und verbinde die beiden Pfade wieder. Die kubischen Kontrollpunkte müssen exakt erhalten bleiben. Ziehe eine verschachtelte Komponente vor den Hero und zurück in die Gruppe; das verschobene Element bleibt ausgewählt. Weise unabhängige Spuren zu, verzögere die zweite um 600 ms und prüfe beide Werte bei 600 ms. Speichere, lade neu und stelle eine Revision wieder her. Exportiere ZIP und prüfe beide HTML-Seiten, CSS, SVG, Projekt-JSON und relative Navigation. Der Browsertest prüft zusätzlich CRC32 der tatsächlich heruntergeladenen Einträge und parallele IndexedDB-Schreibvorgänge. Allgemeine boolesche Geometrie und Cloud-Synchronisierung sind nicht enthalten.
 
 [Observed evidence](../.cryo/missions/phase-audit-v8-verified.md).
+
+## Drag recovery, page duplication and reverse joining / Ziehgriff, Seitenduplikation und gegenläufige Pfade
+
+EN: Drag the grip next to a component rather than its selection button; use the existing move controls with a keyboard. Duplicate the active page to a unique slug and verify the cloned component tree and animation tracks; edits to the copy do not alter the original. Separate a path, reverse the second layer in the JSON document, and use the reverse-join operation to restore matching endpoints and cubic controls. The original Firefox failure was a timeout at the first drag state assertion; new tests must pass without skipping this assertion. The HTTP checks exercise the local server and its CSP, method restrictions and allowed routes.
+
+DE: Ziehe den Griff neben der Komponente statt der Auswahl-Schaltfläche; nutze per Tastatur die vorhandenen Verschiebeschaltflächen. Dupliziere die aktive Seite mit eindeutigem Slug und prüfe Komponentenbaum und Animationsspuren; Änderungen der Kopie verändern das Original nicht. Trenne einen Pfad, kehre die Kontrollpunktreihenfolge der zweiten Ebene im JSON um und nutze die gegenläufige Verbindung. Der ursprüngliche Firefox-Fehler ist ein Timeout beim ersten Drag-Zustandscheck; neue Tests müssen ohne Überspringen dieser Prüfung bestehen. HTTP-Tests prüfen lokalen Server, CSP, Methoden und zugelassene Routen.
+
+[Recovery evidence](../.cryo/missions/phase-audit-v8-recovery.md).
