@@ -195,3 +195,6 @@ Source: [.github/workflows/ci.yml](../.github/workflows/ci.yml)
 ## Graduation / Abschluss
 
 A keyboard-operable responsive page with semantic headings, custom tokens, a labeled SVG, reduced motion support, no console errors and documented tests. / Eine tastaturbedienbare responsive Seite mit semantischen Überschriften, eigenen Tokens, beschriftetem SVG, reduzierter Bewegung, ohne Konsolenfehler und mit dokumentierten Tests.
+
+
+[Vector composition / Vektorkomposition](vector-composition.md) — practical layer editing, JSON and SVG export.

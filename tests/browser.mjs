@@ -61,6 +61,17 @@ try{
    await page.locator('#mask').uncheck();assert.equal(await page.locator('#shape').getAttribute('mask'),null);
    await page.getByRole('button',{name:'Measure 100 DOM updates'}).click();item.performance=await page.locator('#measurement').textContent();assert.match(item.performance,/100 synchronous/);
    item.audits.advanced=await audit(page);await capture(page,name+'-advanced');
+   await page.goto(root+'/studio/composer.html');
+   await page.getByRole('button',{name:'Add layer'}).click();
+   assert.equal(await page.locator('#layers li').count(),1);
+   await page.locator('#undo').click();assert.equal(await page.locator('#layers li').count(),0);
+   await page.locator('#redo').click();assert.equal(await page.locator('#layers li').count(),1);
+   await page.locator('#scene').fill('{"title":"bad","layers":[{"shape":"script"}]}');
+   await page.locator('#import').click();assert.equal(await page.locator('#layers li').count(),1);
+   assert.match(await page.locator('#status').textContent(),/Invalid shape/);
+   const vectorDownload=page.waitForEvent('download');await page.locator('#svg').click();
+   assert.equal((await vectorDownload).suggestedFilename(),'cryo-composition.svg');
+   item.audits.composer=await audit(page);await capture(page,name+'-composer');
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
    item.status='passed';

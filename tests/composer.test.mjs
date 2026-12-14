@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {emptyScene,validateScene,serializeScene,parseScene,createHistory} from '../packages/cryo-svg-engine/composer.mjs';
+const layer={shape:'circle',x:160,y:100,size:80,color:'#48dcff'};
+test('all supported shapes export and title escapes XML',()=>{const svg=serializeScene({title:'<script>&',layers:['circle','rectangle','diamond'].map(shape=>({...layer,shape}))});assert.match(svg,/<circle/);assert.match(svg,/<rect/);assert.match(svg,/<polygon/);assert.match(svg,/&lt;script&gt;&amp;/);assert.doesNotMatch(svg,/<script>/);});
+test('rejects unsafe and oversized input',()=>{for(const bad of [{...layer,shape:'script'},{...layer,color:'url(evil)'},{...layer,x:Infinity},{...layer,size:-1},{...layer,x:'1'}])assert.throws(()=>validateScene({title:'x',layers:[bad]}));assert.throws(()=>validateScene({title:'x',layers:Array(65).fill(layer)}));assert.throws(()=>parseScene(' '.repeat(32769)));assert.throws(()=>parseScene('{'));});
+test('round trip and strips unknown attributes',()=>{const s=parseScene(JSON.stringify({title:'x',layers:[{...layer,onload:'bad'}]}));assert.deepEqual(s.layers,[layer]);assert.deepEqual(parseScene(JSON.stringify(s)),s);});
+test('history undo redo and invalid commits are atomic',()=>{const h=createHistory();h.commit({title:'x',layers:[layer]});assert.equal(h.undo().layers.length,0);assert.equal(h.redo().layers.length,1);assert.throws(()=>h.commit({title:'x',layers:[{...layer,size:0}]}));assert.equal(h.get().layers.length,1);h.undo();h.commit(emptyScene());assert.equal(h.canRedo(),false);});
+test('history snapshots cannot mutate state and history stays bounded',()=>{const h=createHistory();for(let i=0;i<70;i++)h.commit({title:String(i),layers:[layer]});h.get().layers[0].x=0;assert.equal(h.get().layers[0].x,160);let steps=0;while(h.canUndo()){h.undo();steps++;}assert.equal(steps,64);});
