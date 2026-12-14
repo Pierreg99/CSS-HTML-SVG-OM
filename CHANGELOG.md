@@ -15,3 +15,15 @@ Website builder with component reordering and named local projects, bounded time
 ## Project workflow upgrade
 
 Native details and quote components, column spans, duplication, 32-step in-memory history, previous local revision, design packs, vector mirror/centering and eased timeline playback. Added 100 individual source tests and scoped functional assertions; exact candidate CI pending.
+
+## Workspace v8 candidate
+
+Multi-page nested website builder, IndexedDB revision history, design library, per-component animation tracks, cubic bounds and endpoint geometry, complete static ZIP export, new unit/browser phase assertions and bilingual workshop. Exact candidate CI pending.
+
+## v8 workspace follow-up
+
+Explicit button foreground/background, focus and disabled styling for WebKit contrast; page rename and deletion with protected home and animation cleanup; one new unit test and thirteen additional named browser assertions. Candidate CI pending.
+
+## v8 integration verification
+
+Observed previous candidate: 165 passing tests and all three browser engines including automated accessibility gate. New reversible path separation, moved-node selection preservation, downloaded ZIP content and CRC checks, concurrent IndexedDB writes, timeline sampling and four named browser phase checks; new CI pending.

@@ -90,3 +90,29 @@ DE: Websites visuell komponieren, Komponenten verschieben, Projekte lokal speich
 Seven component types including native details and quotes, responsive column spans, duplicate components, bounded undo/redo, previous saved revision recovery, portable design packs, eased timeline playback with pause and reduced-motion protection, and path mirroring/centering. Design packs exchange validated tokens and path documents without overwriting page content. [Workshop DE/EN](masterclass/project-upgrade.md) · [100-phase ledger v7](.cryo/missions/phase-audit-v7.md).
 
 DE: Sieben Komponententypen, Spaltenbreite, Duplizieren, Undo/Redo, vorherige lokale Speicherrevision, Design-Pakete, Easing und Wiedergabesteuerung sowie Spiegeln und Zentrieren von Pfaden. Die Einzelprüfung unterscheidet Quellcode, historische Testnachweise und neue ausstehende Prüfungen.
+
+## Workspace v8 / Website-Workspace
+
+[![Workspace v8](assets/banners/workspace-v8.svg)](studio/workspace.html)
+
+Multi-page static website builder, nested component trees with drag-and-drop and keyboard move controls, reusable design library, local IndexedDB revisions, independent per-component animation tracks, exact cubic Bézier bounds, endpoint joining and path closure, standalone ZIP export containing all pages, shared CSS, SVG and editable JSON. Preview remains sandboxed. The existing Project Studio remains available.
+
+DE: Mehrseitiger Website-Workspace mit verschachtelten Komponenten, lokaler Versionshistorie, Designbibliothek, getrennten Animationsspuren und vollständigem statischem ZIP-Export. Keine Cloud-Synchronisation oder beliebiger HTML-Import.
+
+[Workshop DE/EN](masterclass/workspace-v8.md) · [Phase evidence v8](.cryo/missions/phase-audit-v8.md) · [Workspace tests](tests/workspace.test.mjs).
+
+### Workspace v8 — follow-up / Qualitätsnacharbeit
+
+[![Workspace v8](assets/banners/workspace-v8.svg)](studio/workspace.html)
+
+Rename or remove pages while preserving valid animation references; the home page is protected. Explicit workspace button colors address observed WebKit contrast findings. [Individual evidence v8 follow-up](.cryo/missions/phase-audit-v8-followup.md) separates historical passing assertions, the failed full browser audit and newly configured checks.
+
+DE: Seiten umbenennen oder entfernen; Animationsreferenzen werden angepasst, die Startseite bleibt geschützt. Explizite Schaltflächenfarben adressieren den beobachteten WebKit-Kontrastfehler. Neue CI-Abnahme noch offen.
+
+### Workspace v8 — verified baseline & integration checks
+
+[![Workspace v8](assets/banners/workspace-v8.svg)](studio/workspace.html)
+
+Baseline 7d93cfa: 165 passing tests, 63 distinct phase-tagged functional assertions, all three browsers and automated accessibility gate passed. New candidate adds reversible splitting of a path at an interior anchor, drag-and-drop selection preservation and stronger browser tests for actual archive contents, IndexedDB concurrency and timeline sampling. [Evidence ledger](.cryo/missions/phase-audit-v8-verified.md) · [Workshop DE/EN](masterclass/workspace-v8.md). New CI pending at authoring.
+
+DE: Verifizierter Ausgangsstand mit 165 Tests und 63 begrenzten funktionalen Phasennachweisen. Neue Pfadtrennung, Drag-and-drop-Auswahl, ZIP-Inhaltsprüfung, parallele IndexedDB-Schreibvorgänge und Timeline-Prüfung. Neue CI-Abnahme getrennt vom historischen Nachweis.
