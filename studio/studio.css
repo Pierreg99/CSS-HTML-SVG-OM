@@ -2,3 +2,5 @@ header,footer{padding:1.4rem clamp(1rem,4vw,3rem)}header{border-bottom:1px solid
 
 @media(max-width:480px){.demo-layout{grid-template-columns:1fr!important}}
 :root:has(body[data-light]){color-scheme:light}
+
+.workspace > .tile{min-width:0}input,select,textarea{min-width:0;max-width:100%}.module-list button{min-width:0;overflow-wrap:anywhere}#preview img{height:auto;max-width:100%}

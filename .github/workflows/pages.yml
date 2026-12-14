@@ -14,18 +14,14 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: npm test && npm run check
-      - run: |
-          mkdir -p site
-          cp -r studio packages assets site/
-          cp README.md site/
-          printf '<!doctype html><meta charset="utf-8"><title>CryoPG Lab</title><a href="./studio/">Launch Studio</a>' > site/index.html
+      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

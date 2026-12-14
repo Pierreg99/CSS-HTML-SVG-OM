@@ -1,7 +1,7 @@
 import {tokens,themes,cssTokens,contrast,hex,clamp} from '../packages/cryo-design-tokens/index.mjs';
 import {applyTheme} from '../packages/cryo-theme-engine/index.mjs';
 import {element,card} from '../packages/cryo-html-components/index.mjs';
-import {iconSVG,svgImageURL,badgeSVG,escapeXML} from '../packages/cryo-svg-engine/index.mjs';
+import {iconSVG,svgImageURL,badgeSVG,escapeXML,markdownCTA} from '../packages/cryo-svg-engine/index.mjs';
 const $=id=>document.getElementById(id);
 const e=(tag,attrs={},children=[])=>element(document,tag,attrs,children);
 const modules=[{"id":"html","label":"HTML"},{"id":"css","label":"CSS"},{"id":"svg","label":"SVG"},{"id":"themes","label":"Theme"},{"id":"motion","label":"Motion"},{"id":"components","label":"Components"},{"id":"gradients","label":"Gradient"},{"id":"layout","label":"Layout"},{"id":"dashboard","label":"Dashboard"},{"id":"hud","label":"HUD"},{"id":"readme","label":"README"},{"id":"accessibility","label":"Accessibility"},{"id":"templates","label":"Templates"}];
@@ -22,7 +22,7 @@ const defs={
  layout:[range('columns','Columns',3,1,5),range('gap','Gap',12,0,40)],
  dashboard:[text('label','Dashboard title','Operations'),range('value','Metric',75,0,100)],
  hud:[text('label','Player','ASTRA'),range('value','Health',75,0,100)],
- readme:[text('label','Badge text','Launch Lab'),color('accent','Color','#255ab5')],
+ readme:[text('label','Badge text','Launch Lab'),color('accent','Color','#255ab5'),choice('format','Export format','svg',['svg','markdown']),text('target','Repository target','README.md')],
  accessibility:[color('a','Foreground','#edf7ff'),color('b','Background','#071525')],
  templates:[choice('kind','Template','landing',['landing','portfolio','product']),text('label','Title','CryoPG Studio')]
 };
@@ -46,7 +46,7 @@ function render(){
  case 'layout':{const n=e('div',{class:'demo-layout'},Array.from({length:6},(_,i)=>e('div',{},['Panel '+(i+1)])));const cols=clamp(v.columns,1,5);const layout='repeat('+cols+', minmax(0,1fr))';n.style.gridTemplateColumns=layout;n.style.gap=v.gap+'px';show([n],'.layout { display:grid; grid-template-columns:'+layout+'; gap:'+v.gap+'px; }\n@media(max-width:480px){.layout{grid-template-columns:1fr}}','css');break;}
  case 'dashboard':{show([e('h3',{},[v.label]),e('div',{class:'grid'},[metric('Availability',v.value),metric('Capacity',100-Number(v.value)),metric('Demo metric',50)])],'<section><h2>'+esc(v.label)+'</h2><progress aria-label="Availability" value="'+v.value+'" max="100"></progress></section>','html');break;}
  case 'hud':{show([e('div',{class:'hud'},[e('h3',{},[v.label]),metric('Health',v.value)])],'<section class="hud"><h2>'+esc(v.label)+'</h2><progress aria-label="Health" value="'+v.value+'" max="100"></progress></section>','html');break;}
- case 'readme':{const svg=badgeSVG(v.label,v.accent);show([img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),v.label)],svg,'svg');break;}
+ case 'readme':{const svg=badgeSVG(v.label,v.accent);let output=svg,ext='svg';if(v.format==='markdown'){ext='md';try{output=markdownCTA(v.label,v.target,'cryo-readme.svg');}catch{output='Invalid repository-relative path. Use e.g. docs/README.md';}}show([img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg),v.label)],output,ext);break;}
  case 'accessibility':{const ratio=contrast(v.a,v.b),n=e('p',{},['Sample text · '+ratio.toFixed(2)+':1 · '+(ratio>=4.5?'AA normal text contrast':'Below AA normal text contrast')]);n.style.color=v.a;n.style.background=v.b;n.style.padding='1rem';show([n],'/* Contrast '+ratio.toFixed(2)+':1; automated color check only */\n.sample { color:'+v.a+'; background:'+v.b+'; }','css');break;}
  case 'templates':{const descriptions={landing:'Discover the engineering platform',portfolio:'Explore selected projects',product:'Build accessible interfaces'};show([card(document,v.label,descriptions[v.kind]),e('button',{type:'button',class:'action'},['Explore'])],'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(v.label)+'</title></head><body><main><h1>'+esc(v.label)+'</h1><p>'+descriptions[v.kind]+'</p></main></body></html>','html');break;}
  }

@@ -1,19 +1,7 @@
 # Release evidence / Freigabenachweise
 
-Status: NOT_RUN until observed for the exact proposed commit.
+Historical observations: PR #1 merged at 865dae50c8c1e8bd8ac61e7b4156e0172c302a02. [Node CI passed](https://github.com/Pierreg99/CryoPG-CSS-LAB-HTML-SVG/actions/runs/49393323324) for c27648de3e978e95ce3aeccba4c63a1405d27c63. [Browser CI failed](https://github.com/Pierreg99/CryoPG-CSS-LAB-HTML-SVG/actions/runs/49393323395) at installation: unsupported ubuntu26.04-x64. Repair: ubuntu-24.04.
 
-| Gate | Command / evidence | Status |
-|---|---|---|
-| Unit tests | npm test | NOT_RUN |
-| Syntax and links | npm run check | NOT_RUN |
-| HTTP smoke | Lab quality workflow | NOT_RUN |
-| Keyboard, mobile, reduced motion | Browser engineering evidence | NOT_RUN |
-| Chromium, Firefox, WebKit | Browser engineering evidence | NOT_RUN |
-| Screenshots | workflow artifact + deterministic repeat check | NOT_RUN |
-| Historical visual baseline | human-approved reference screenshots | OPEN |
-| Pages | manual deployment from main after configuration | NOT_RUN |
-| Release | reviewer approval, exact SHA, CI evidence | OPEN |
+Current candidate gates: exact-SHA unit and HTTP tests; browser report for Chromium, Firefox, WebKit; responsive widths 320/768/1280; axe A/AA rule subset; local DOM timings (not GPU performance); [approved visual baseline](../tests/visual-baseline/README.md); bilingual and manual accessibility review; configured Pages and explicit deployment. No current candidate is declared verified here.
 
-A screenshot repeat is not a historical visual regression comparison. Obtain approved baselines before making that claim. The benchmark button measures synchronous DOM and serialization time only. Document actual environment and performance values before closing the performance phase.
-
-DE: Erst nach beobachteter CI, Browserprüfung, freigegebenen Referenzbildern und Review abschließen. Keine automatische Veröffentlichung.
+DE: Historische Ergebnisse gelten nur für den genannten Commit. Automatische Barrierefreiheitstests ersetzen keine vollständige WCAG-Abnahme. Referenzbilder, manuelle Prüfung und Veröffentlichung benötigen tatsächliche Nachweise.

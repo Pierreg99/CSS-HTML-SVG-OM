@@ -2,19 +2,19 @@ name: Browser engineering evidence
 on:
   pull_request:
   push:
-    branches: ['astra/**']
+    branches: [main, 'astra/**']
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npm install --no-save --package-lock=false playwright@1.58.2 axe-core@4.10.3
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: node tests/browser.mjs
       - uses: actions/upload-artifact@v4

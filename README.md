@@ -48,3 +48,9 @@ Ein lokales, frameworkfreies Labor für semantisches HTML, moderne CSS-Layouts, 
 [Flexbox, container queries and SVG effects](studio/advanced.html) · [Component contracts](docs/component-contracts.md) · [Release evidence](docs/release-evidence.md) · [Browser CI](.github/workflows/browser.yml).
 
 The advanced lab includes a synchronous DOM timing sample. Browser screenshots and deterministic repeat checks are configured; historical baselines, full accessibility validation and real release evidence remain review gates.
+
+## Quality upgrade v0.2 / Qualitätsupgrade
+
+[Native form lab](examples/form.html) · [Review checklist](docs/review-checklist.md) · [Visual baseline procedure](tests/visual-baseline/README.md).
+
+Build static output with `npm run build`. Browser CI pins Ubuntu 24.04 and produces accessibility, viewport, export, screenshot and DOM-timing evidence. Approved historical visual baselines and manual release review remain separate gates. README module exports a generated SVG badge or a repository-relative Markdown CTA (export the SVG separately).

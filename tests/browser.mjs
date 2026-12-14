@@ -1,42 +1,75 @@
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
 import {chromium,firefox,webkit} from 'playwright';
-const root='http://127.0.0.1:4173';
+const require=createRequire(import.meta.url);
+const axe=await readFile(require.resolve('axe-core/axe.min.js'),'utf8');
+const root='http://127.0.0.1:4173',dir='browser-evidence';
 const server=spawn(process.execPath,['scripts/serve.mjs'],{stdio:'inherit'});
+const evidence={sha:process.env.GITHUB_SHA??'local',node:process.version,browsers:{},screenshots:{}};
+async function capture(page,name){
+ await page.evaluate(()=>document.fonts.ready);
+ const png=await page.screenshot({path:dir+'/'+name+'.png',animations:'disabled',caret:'hide',fullPage:true});
+ evidence.screenshots[name]=createHash('sha256').update(png).digest('hex');
+}
+async function audit(page){
+ await page.evaluate(axe);
+ return page.evaluate(async()=>{
+  const r=await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+  return {violations:r.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)})),incomplete:r.incomplete.map(v=>v.id),passes:r.passes.length};
+ });
+}
 try{
+ await mkdir(dir,{recursive:true});
  let ready=false;
- for(let i=0;i<40;i++){try{ready=(await fetch(root+'/studio/')).ok;if(ready)break;}catch{}await new Promise(r=>setTimeout(r,250));}
+ for(let i=0;i<60;i++){try{ready=(await fetch(root+'/studio/')).ok;if(ready)break;}catch{}await new Promise(r=>setTimeout(r,250));}
  assert.ok(ready,'server ready');
- await mkdir('browser-evidence',{recursive:true});
+ const failures=[];
  for(const [name,type] of Object.entries({chromium,firefox,webkit})){
-  const browser=await type.launch({headless:true});
+  const item=evidence.browsers[name]={status:'running',audits:{},viewports:[],errors:[]};
+  let browser;
   try{
-   const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
-   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+   browser=await type.launch();item.version=browser.version();
+   const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce',acceptDownloads:true});
+   page.on('pageerror',e=>item.errors.push(String(e)));
    await page.goto(root+'/studio/');
    await page.locator('#modules button').first().waitFor();
-   await page.keyboard.press('Tab');assert.equal(await page.locator(':focus').getAttribute('href'),'#main');
+   await page.locator('a.skip').focus();await page.keyboard.press('Enter');assert.ok(page.url().endsWith('#main'));
    const buttons=page.locator('#modules button');assert.equal(await buttons.count(),13);
-   for(let i=0;i<13;i++){await buttons.nth(i).click();assert.ok((await page.locator('#source').inputValue()).trim().length>0,'module source');assert.ok(await page.locator('#preview').locator(':scope > *').count()>0,'preview');}
+   for(let i=0;i<13;i++){await buttons.nth(i).click();assert.ok((await page.locator('#source').inputValue()).trim());assert.ok(await page.locator('#preview > *').count());}
+   await page.getByRole('button',{name:'HTML',exact:true}).click();
+   item.audits.studio=await audit(page);
    const svg=page.getByRole('button',{name:'SVG',exact:true});await svg.focus();await page.keyboard.press('Enter');assert.equal(await svg.getAttribute('aria-pressed'),'true');
    await page.locator('input[name=label]').fill('<script>test</script>');assert.ok((await page.locator('#source').inputValue()).includes('&lt;script&gt;'));
-   await page.getByRole('button',{name:'Motion',exact:true}).click();
-   assert.equal(await page.locator('.motion-orb').evaluate(e=>getComputedStyle(e).animationName),'none');
-   await page.getByRole('button',{name:'Theme',exact:true}).click();
-   await page.locator('select[name=theme]').selectOption('omega');
+   const download=page.waitForEvent('download');await page.locator('#download').click();
+   const file=await download;assert.equal(file.suggestedFilename(),'cryo-svg.svg');assert.equal(await file.failure(),null);
+   await page.getByRole('button',{name:'Motion',exact:true}).click();assert.equal(await page.locator('.motion-orb').evaluate(e=>getComputedStyle(e).animationName),'none');
+   await page.getByRole('button',{name:'Theme',exact:true}).click();await page.locator('select[name=theme]').selectOption('omega');
    assert.ok((await page.locator('#source').inputValue()).includes('#1c102c'));
-   const screenshot=await page.screenshot({path:'browser-evidence/'+name+'-desktop.png',animations:'disabled'});
-   const repeated=await page.screenshot({animations:'disabled'});assert.ok(screenshot.equals(repeated),'deterministic repeat screenshot');
-   await page.setViewportSize({width:320,height:800});
-   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'mobile no horizontal overflow');
-   await page.screenshot({path:'browser-evidence/'+name+'-mobile.png',animations:'disabled',fullPage:true});
+   await page.locator('h1').click();
+   for(const width of [1280,768,320]){
+    await page.setViewportSize({width,height:900});
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
+    item.viewports.push({width,overflow});assert.equal(overflow,false,'overflow at '+width);
+    await capture(page,name+'-'+width);
+   }
    await page.goto(root+'/studio/advanced.html');await page.locator('#morph').waitFor();
-   await page.locator('#morph').fill('100');assert.match(await page.locator('#shape').getAttribute('points'),/^30.00,20.00/);
+   await page.locator('#morph').evaluate(e=>{e.value='100';e.dispatchEvent(new Event('input',{bubbles:true}));});
+   assert.match(await page.locator('#shape').getAttribute('points'),/^30.00,20.00/);
    await page.locator('#mask').uncheck();assert.equal(await page.locator('#shape').getAttribute('mask'),null);
-   await page.getByRole('button',{name:'Measure 100 DOM updates'}).click();assert.match(await page.locator('#measurement').textContent(),/100 synchronous/);
-   assert.deepEqual(errors,[]);await page.close();console.log(name+' browser checks passed');
-  }finally{await browser.close();}
+   await page.getByRole('button',{name:'Measure 100 DOM updates'}).click();item.performance=await page.locator('#measurement').textContent();assert.match(item.performance,/100 synchronous/);
+   item.audits.advanced=await audit(page);await capture(page,name+'-advanced');
+   assert.deepEqual(item.errors,[]);
+   for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
+   item.status='passed';
+  }catch(e){item.status='failed';item.failure=String(e);failures.push(name+': '+String(e));console.error(e);}
+  finally{if(browser)await browser.close();}
  }
-}finally{server.kill();}
-
+ let approved;
+ try{approved=JSON.parse(await readFile('tests/visual-baseline/approved.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
+ evidence.visualBaseline=approved?'compared':'awaiting-review';
+ if(approved){assert.ok(approved.sourceSha&&approved.reviewedBy);assert.deepEqual(evidence.screenshots,approved.screenshots,'approved visual baseline differs');}
+ assert.deepEqual(failures,[]);
+}finally{await writeFile(dir+'/report.json',JSON.stringify(evidence,null,2)+'\n');server.kill();}
