@@ -259,6 +259,13 @@ try{
    await page.locator('#clip').click();assert.match(await page.locator('#clip-status').textContent(),/5600\.00/);
    const sdkDownload=page.waitForEvent('download');await page.locator('#sdk-zip').click();assert.equal((await sdkDownload).suggestedFilename(),'cryo-sdk.zip');
    item.audits.advancedGeometry=await audit(page);await capture(page,name+'-advanced-geometry');
+   await page.goto(root+'/studio/geometry-v11.html');
+   await page.locator('#paint-import').click();assert.match(await page.locator('#paint-output').inputValue(),/linearGradient/);assert.match(await page.locator('#paint-output').inputValue(),/matrix\(1.5 0 0 0.8 30 20\)/);
+   await page.locator('#clip').click();assert.match(await page.locator('#clip-status').textContent(),/2000\.00/);
+   await page.locator('#intersect').click();assert.ok(JSON.parse(await page.locator('#hits').inputValue()).length>0);
+   const v11Before=await page.locator('#paint-output').inputValue();await page.locator('#paint-input').fill('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><path d="M10 10 L20 20" fill="url(https://evil.example/x)"/></svg>');await page.locator('#paint-import').click();assert.equal(await page.locator('#paint-output').inputValue(),v11Before);
+   const paintedDownload=page.waitForEvent('download');await page.locator('#sdk-zip').click();assert.equal((await paintedDownload).suggestedFilename(),'cryo-painted-sdk.zip');
+   item.audits.geometryV11=await audit(page);await capture(page,name+'-geometry-v11');
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
    // Touch-capable emulation; physical devices require separate review.

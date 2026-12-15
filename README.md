@@ -146,3 +146,9 @@ Restricted SVG import and path normalization, aligned/symmetric tangents, exact 
 [![Advanced geometry](assets/banners/geometry-lab.svg)](studio/geometry-advanced.html)
 
 Arc-to-cubic approximation, bounded affine transforms, solid fill and compound fill rules, convex polygon Boolean operations and approximate closed convex Bézier clipping. Versioned [design SDK](packages/cryo-html-components/design-sdk.mjs) wraps validated token/vector snapshots and existing ZIP export without duplicating website or revision storage. The original strict importer remains available. [Masterclass DE/EN](masterclass/geometry-advanced.md) · [Tests](tests/advanced-geometry.test.mjs) · [Evidence](.cryo/missions/phase-audit-advanced-geometry.md). No general SVG fidelity or exact arbitrary curved Boolean clipping is claimed.
+
+## Geometry v11 / Paint SDK v2
+
+[![Paint & Geometry v11](assets/banners/geometry-lab.svg)](studio/geometry-v11.html)
+
+Simple nonconvex polygon Boolean operations via bounded triangulation; approximate transverse Bézier intersections; local linear gradients, per-path affine matrices, stroke and opacity attributes; versioned painted SDK ZIP retaining all supported paint data. / Nichtkonvexe Polygonoperationen, approximative Kurvenschnittpunkte, lokale Farbverläufe und Paint-SDK-ZIP. [Masterclass DE/EN](masterclass/geometry-v11.md) · [Tests](tests/geometry-v11.test.mjs) · [Evidence](.cryo/missions/phase-audit-geometry-v11.md). No exact arbitrary curve clipping or general SVG fidelity claimed.

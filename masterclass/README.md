@@ -212,3 +212,5 @@ A keyboard-operable responsive page with semantic headings, custom tokens, a lab
 [Safe geometry and design exports / Sichere Geometrie und Designexporte](geometry-lab.md)
 
 [Advanced geometry and SDK / Erweiterte Geometrie und SDK](geometry-advanced.md)
+
+[Nonconvex geometry and painted SDK / Nichtkonvexe Geometrie und Paint-SDK](geometry-v11.md)
