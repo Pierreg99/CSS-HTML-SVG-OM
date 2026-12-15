@@ -1,0 +1,9 @@
+# Geometry v13 / Geometrie v13
+
+[Studio](../studio/geometry-v13.html) · [Contacts](../packages/cryo-svg-engine/curve-contacts.mjs) · [Stroke mesh](../packages/cryo-svg-engine/stroke-mesh.mjs) · [Topology](../packages/cryo-svg-engine/region-topology.mjs) · [Paint v4](../packages/cryo-svg-engine/paint-v4.mjs) · [SDK v4](../packages/cryo-html-components/paint-sdk-v4.mjs)
+
+EN: Run npm start and open the studio. Compare two quadratic curves touching at t=0.5. Reverse an identical cubic and inspect its overlap interval. Test partially overlapping straight segments. Tessellate an open polyline with butt/square/round caps and bevel/round joins. Inspect the sample outer and hole boundaries. Import user-space local masks and clips, export SDK v4 and restore its snapshot.
+
+DE: npm start ausführen und Studio öffnen. Zwei quadratische Kurven mit Berührung bei t=0,5 vergleichen. Eine identische kubische Kurve umkehren und das Überlappungsintervall prüfen. Teilweise überlappende Geraden testen. Offene Polylinie mit stumpfen, quadratischen oder runden Enden sowie abgeschrägten oder runden Verbindungen tessellieren. Äußeren und inneren Rand der Beispielregion prüfen. Lokale Masken und Clip-Pfade im Benutzerkoordinatensystem importieren, SDK v4 exportieren und Snapshot wiederherstellen.
+
+Limits: bounded numerical subdivision and refinement, not certified complete general contacts; overlaps cover equal/reversed cubic controls and monotone collinear segments, not arbitrary coincident subcurves. Stroke mesh is opaque coverage of open polylines, not dash/miter/curved stroke fidelity. Boundary reconstruction requires manifold disjoint polygon pieces and may reject touching or ambiguous boundaries. Masks use fixed user-space bounds; no nested masks, external references or general SVG fidelity. Manual accessibility and release gates remain open.

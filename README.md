@@ -158,3 +158,9 @@ Simple nonconvex polygon Boolean operations via bounded triangulation; approxima
 [![Geometry v12](assets/banners/geometry-lab.svg)](studio/geometry-v12.html)
 
 Polygon regions with holes, numeric curve-line tangency and refined transverse cubic intersections, radial gradients with affine transforms, SVG stroke style validation and versioned SDK v3 with migration from v2. / Polygonregionen mit Innenringen, numerische Kurvenkontakte, radiale Verläufe, Konturparameter und SDK-Migration. [Masterclass DE/EN](masterclass/geometry-v12.md) · [Tests](tests/geometry-v12.test.mjs) · [Evidence](.cryo/missions/phase-audit-geometry-v12.md). No certified general curve or topology engine claimed.
+
+## Geometry & Paint v13 / Geometrie und Paint v13
+
+[![Geometry v13](assets/banners/geometry-v13.svg)](studio/geometry-v13.html)
+
+Bounded nonlinear curve contact detection, equal/reversed and collinear overlap intervals, independent open-polyline stroke mesh, outer/hole boundary reconstruction, local clip paths and user-space masks, SDK v4 migration and paint export. / Numerische Kurvenkontakte, begrenzte Überlappungen, Polylinien-Tessellation, Randrekonstruktion, lokale Masken und Clip-Pfade. [Masterclass DE/EN](masterclass/geometry-v13.md) · [Tests](tests/geometry-v13.test.mjs) · [Evidence](.cryo/missions/phase-audit-geometry-v13.md). Not a certified general geometry or SVG engine.

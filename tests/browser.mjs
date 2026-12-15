@@ -273,6 +273,14 @@ try{
    const v12Before=await page.locator('#paint-output').inputValue();await page.locator('#paint-input').fill('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><path d="M10 10 L20 20" fill="url(https://evil.example/x)"/></svg>');await page.locator('#paint-import').click();assert.equal(await page.locator('#paint-output').inputValue(),v12Before);
    const v12Download=page.waitForEvent('download');await page.locator('#sdk-zip').click();assert.equal((await v12Download).suggestedFilename(),'cryo-painted-sdk-v3.zip');
    item.audits.geometryV12=await audit(page);await capture(page,name+'-geometry-v12');
+   await page.goto(root+'/studio/geometry-v13.html');
+   await page.locator('#paint-import').click();assert.match(await page.locator('#paint-output').inputValue(),/clip-path="url\(#cut\)"/);assert.match(await page.locator('#paint-output').inputValue(),/mask="url\(#fade\)"/);
+   await page.locator('#contacts').click();assert.ok(JSON.parse(await page.locator('#hits').inputValue()).contacts.some(x=>x.kind==='tangent'));
+   await page.locator('#mesh').click();assert.match(await page.locator('#mesh-status').textContent(),/triangles/);
+   await page.locator('#topology').click();assert.ok(JSON.parse(await page.locator('#rings').inputValue()).some(x=>x.kind==='hole'));
+   const v13Before=await page.locator('#paint-output').inputValue();await page.locator('#paint-input').fill('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><path d="M10 10 L20 20" clip-path="url(https://evil.example/x)"/></svg>');await page.locator('#paint-import').click();assert.equal(await page.locator('#paint-output').inputValue(),v13Before);
+   const v13Download=page.waitForEvent('download');await page.locator('#sdk-zip').click();assert.equal((await v13Download).suggestedFilename(),'cryo-painted-sdk-v4.zip');
+   item.audits.geometryV13=await audit(page);await capture(page,name+'-geometry-v13');
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
    // Touch-capable emulation; physical devices require separate review.
