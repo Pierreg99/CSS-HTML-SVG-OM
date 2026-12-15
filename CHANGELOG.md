@@ -31,3 +31,7 @@ Observed previous candidate: 165 passing tests and all three browser engines inc
 ## v8 cross-browser recovery
 
 Observed 166 passing tests and four new phase receipts across three engines; Firefox drag/drop blocked full acceptance. Candidate introduces dedicated drag grips, page duplication and reverse path joining, two unit tests and four named browser checks. New CI pending.
+
+## v8 verified recovery / quality checks
+
+PR #9 and main: 168 tests passed, all three browsers and native drag integration passed. Added targeted layer priority, SVG inventory decode, real Chromium clipboard and touch emulation checks. Candidate CI pending.

@@ -16,8 +16,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: npm test
-      - run: npm run check
+      - name: Unit regression (phase 091)
+        run: npm test
+      - name: Syntax and local links (phases 009, 093, 094)
+        run: npm run check
       - run: npm run audit:phases
       - run: npm run build
       - name: Local HTTP smoke test

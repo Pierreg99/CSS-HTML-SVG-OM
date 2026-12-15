@@ -179,6 +179,21 @@ try{
    await page.goto(root+'/studio/advanced.html');
    const neon=await page.locator('.neon').evaluate(e=>getComputedStyle(e).boxShadow);assert.notEqual(neon,'none');console.log('PASS browser phase 057 '+name);
    const glass=await page.locator('.glass').evaluate(e=>({supported:CSS.supports('backdrop-filter','blur(8px)'),filter:getComputedStyle(e).backdropFilter,background:getComputedStyle(e).backgroundColor}));assert.ok(glass.background&&glass.background!=='rgba(0, 0, 0, 0)');if(glass.supported)assert.equal(glass.filter,'blur(8px)');console.log('PASS browser phase 058 '+name);
+   // Exercise actual CSS layer priority, not just stylesheet text.
+   await page.goto(root+'/studio/');
+   const layered=await page.evaluate(()=>{const probe=document.createElement('button');probe.type='button';probe.className='action';probe.textContent='Cascade probe';document.body.append(probe);const style=document.createElement('style');style.textContent='@layer base { .action { background-color: rgb(255, 0, 0); } }';document.head.append(style);try{return getComputedStyle(probe).backgroundColor;}finally{probe.remove();style.remove();}});
+   assert.equal(layered,'rgb(20, 43, 64)');console.log('PASS browser phase 022 '+name);
+   const iconInventory=await page.evaluate(async()=>{const names=['code','grid','layers','palette','shield','vector','wave'];return Promise.all(names.map(async name=>{const url='/assets/icons/'+name+'.svg',r=await fetch(url);if(!r.ok)throw Error('Missing icon '+name);const d=new DOMParser().parseFromString(await r.text(),'image/svg+xml');const i=new Image();i.src=url;await i.decode();return {name,root:d.documentElement.localName,title:d.querySelector('title')?.textContent,invalid:!!d.querySelector('parsererror'),width:i.naturalWidth,height:i.naturalHeight};}));});
+   assert.equal(iconInventory.length,7);for(const icon of iconInventory){assert.equal(icon.root,'svg');assert.ok(icon.title?.trim());assert.equal(icon.invalid,false);assert.equal(icon.width,32);assert.equal(icon.height,32);}console.log('PASS browser phase 039 '+name);
+   if(name==='chromium'){
+    await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:root});
+    await page.getByRole('button',{name:'HTML',exact:true}).click();
+    await page.locator('input[name=title]').fill('Clipboard verification');
+    const expected=await page.locator('#source').inputValue();
+    await page.locator('#copy').click();await page.waitForFunction(()=>document.getElementById('status').textContent==='Copied.');
+    assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),expected);
+    await page.context().clearPermissions();console.log('PASS browser phase 069 '+name);
+   }
    await page.goto(root+'/studio/workspace.html');
    const headers=await page.request.get(root+'/studio/workspace.html');assert.equal(headers.status(),200);assert.match(headers.headers()['content-security-policy'],/object-src 'none'/);assert.equal(headers.headers()['x-content-type-options'],'nosniff');assert.equal((await page.request.post(root+'/studio/')).status(),405);assert.equal((await page.request.get(root+'/AGENTS.md')).status(),403);console.log('PASS browser phases 007 008 095 '+name);
    await page.locator('#save').waitFor();await page.waitForFunction(()=>!document.getElementById('save').disabled);
@@ -230,6 +245,16 @@ try{
    item.audits.workspace=await audit(page);await capture(page,name+'-workspace');
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
+   // Touch-capable emulation; physical devices require separate review.
+   const mobile=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
+   try{
+    await mobile.goto(root+'/studio/workspace.html');
+    await mobile.locator('#tree [data-node=card]').tap();await mobile.locator('#root-drop').tap();
+    assert.equal(JSON.parse(await mobile.locator('#json').inputValue()).pages[0].nodes.find(n=>n.id==='card').parent,null);
+    assert.equal(await mobile.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+    assert.ok(await mobile.locator('#root-drop').evaluate(e=>e.getBoundingClientRect().height>=44));
+    console.log('PASS browser phase 080 '+name+' (touch emulation, not physical device)');
+   }finally{await mobile.close();}
    item.status='passed';
   }catch(e){item.status='failed';item.failure=String(e);failures.push(name+': '+String(e));console.error(e);}
   finally{if(browser)await browser.close();}
@@ -238,5 +263,5 @@ try{
  try{approved=JSON.parse(await readFile('tests/visual-baseline/approved.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}
  evidence.visualBaseline=approved?'compared':'awaiting-review';
  if(approved){assert.ok(approved.sourceSha&&approved.reviewedBy);assert.deepEqual(evidence.screenshots,approved.screenshots,'approved visual baseline differs');}
- assert.deepEqual(failures,[]);
+ assert.deepEqual(failures,[]);console.log('PASS cross-browser phase 097: Chromium, Firefox, WebKit');
 }finally{await writeFile(dir+'/report.json',JSON.stringify(evidence,null,2)+'\n');server.kill();}
