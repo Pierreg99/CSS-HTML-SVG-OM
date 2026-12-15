@@ -152,3 +152,9 @@ Arc-to-cubic approximation, bounded affine transforms, solid fill and compound f
 [![Paint & Geometry v11](assets/banners/geometry-lab.svg)](studio/geometry-v11.html)
 
 Simple nonconvex polygon Boolean operations via bounded triangulation; approximate transverse Bézier intersections; local linear gradients, per-path affine matrices, stroke and opacity attributes; versioned painted SDK ZIP retaining all supported paint data. / Nichtkonvexe Polygonoperationen, approximative Kurvenschnittpunkte, lokale Farbverläufe und Paint-SDK-ZIP. [Masterclass DE/EN](masterclass/geometry-v11.md) · [Tests](tests/geometry-v11.test.mjs) · [Evidence](.cryo/missions/phase-audit-geometry-v11.md). No exact arbitrary curve clipping or general SVG fidelity claimed.
+
+## Geometry & Paint v12 / Geometrie und Paint v12
+
+[![Geometry v12](assets/banners/geometry-lab.svg)](studio/geometry-v12.html)
+
+Polygon regions with holes, numeric curve-line tangency and refined transverse cubic intersections, radial gradients with affine transforms, SVG stroke style validation and versioned SDK v3 with migration from v2. / Polygonregionen mit Innenringen, numerische Kurvenkontakte, radiale Verläufe, Konturparameter und SDK-Migration. [Masterclass DE/EN](masterclass/geometry-v12.md) · [Tests](tests/geometry-v12.test.mjs) · [Evidence](.cryo/missions/phase-audit-geometry-v12.md). No certified general curve or topology engine claimed.
