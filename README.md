@@ -140,3 +140,9 @@ DE: Firefox-Reparatur am PR und Main bestätigt. Neue gezielte Kaskaden-, Icon-,
 Restricted SVG import and path normalization, aligned/symmetric tangents, exact axis-aligned rectangle Boolean operations, native meter/definition list, and a standalone design-system ZIP. / Begrenzter SVG-Import, kubische Pfadnormalisierung, Tangentenglättung, exakte achsenparallele Rechteckoperationen, native Komponenten und Design-System-ZIP.
 
 [Workshop DE/EN](masterclass/geometry-lab.md) · [Tests](tests/safe-geometry.test.mjs) · [Evidence checkpoint](.cryo/missions/phase-audit-geometry-v9.md). This is not a general SVG importer or arbitrary curved Boolean engine. Current candidate CI remains a separate gate.
+
+## Advanced SVG geometry / Erweiterte SVG-Geometrie
+
+[![Advanced geometry](assets/banners/geometry-lab.svg)](studio/geometry-advanced.html)
+
+Arc-to-cubic approximation, bounded affine transforms, solid fill and compound fill rules, convex polygon Boolean operations and approximate closed convex Bézier clipping. Versioned [design SDK](packages/cryo-html-components/design-sdk.mjs) wraps validated token/vector snapshots and existing ZIP export without duplicating website or revision storage. The original strict importer remains available. [Masterclass DE/EN](masterclass/geometry-advanced.md) · [Tests](tests/advanced-geometry.test.mjs) · [Evidence](.cryo/missions/phase-audit-advanced-geometry.md). No general SVG fidelity or exact arbitrary curved Boolean clipping is claimed.
