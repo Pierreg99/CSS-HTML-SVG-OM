@@ -1,0 +1,9 @@
+# Safe geometry and design exports / Sichere Geometrie und Designexporte
+
+[Geometry Lab](../studio/geometry-lab.html) · [Path parser](../packages/cryo-svg-engine/safe-path.mjs) · [Rectangle Boolean engine](../packages/cryo-svg-engine/rect-boolean.mjs) · [Design export](../packages/cryo-html-components/design-export.mjs) · [Tests](../tests/safe-geometry.test.mjs)
+
+EN: Run npm start. Parse a path using M, L, H, V, C, S, Q, T, Z (absolute or relative); inspect normalized cubic output. Select interior anchor 3 and align or mirror its outgoing tangent. Import a stroke-only SVG with viewBox 0 0 320 200, no external references, entities, declarations, transforms, arbitrary fill or executable nodes. Compare union, intersection, difference and XOR for two rectangles. Export a design ZIP and inspect its six files. Curved Boolean clipping and arc commands are not supported.
+
+DE: npm start ausführen. Pfaddaten mit M, L, H, V, C, S, Q, T, Z absolut oder relativ einlesen, kubische Ausgabe prüfen. Inneren Anker 3 wählen und die ausgehende Tangente ausrichten oder spiegeln. SVG nur mit Konturen und viewBox 0 0 320 200 importieren; keine externen Referenzen, Entitäten, Deklarationen, Transformationen, beliebigen Füllungen oder ausführbaren Knoten. Vereinigung, Schnitt, Differenz und XOR zweier Rechtecke vergleichen. Design-ZIP exportieren und sechs Dateien prüfen. Boolesche Kurvenoperationen und Bogenbefehle werden noch nicht unterstützt.
+
+The parser deliberately rejects out-of-canvas control points, unsupported SVG syntax and empty subpaths; imported XML is never mounted into the page. Rectangle output is a disjoint rectangular decomposition, not a merged vector outline. / Der Parser weist Kontrollpunkte außerhalb der Zeichenfläche und nicht unterstützte Syntax zurück. Rechteckoperationen liefern disjunkte Teilrechtecke statt zusammengeführter Konturen.

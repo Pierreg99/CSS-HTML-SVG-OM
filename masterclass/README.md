@@ -208,3 +208,5 @@ A keyboard-operable responsive page with semantic headings, custom tokens, a lab
 [Practical DE/EN lesson](project-animation.md) — Project library, drag-and-drop, keyframes, vector and token imports.
 
 [Advanced project workshop DE/EN](project-upgrade.md) — undo/redo, revision recovery, design packs, vector tools and animation easing.
+
+[Safe geometry and design exports / Sichere Geometrie und Designexporte](geometry-lab.md)

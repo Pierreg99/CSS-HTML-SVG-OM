@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parsePathData,smoothAnchor,importSafeSVG} from '../packages/cryo-svg-engine/safe-path.mjs';
+import {defaultLayer,defaultDocument} from '../packages/cryo-svg-engine/path-scene.mjs';
+import {rectangleBoolean,rectangleArea} from '../packages/cryo-svg-engine/rect-boolean.mjs';
+import {defaultTokens} from '../packages/cryo-design-tokens/studio.mjs';
+import {designSystemFiles,designSystemZIP} from '../packages/cryo-html-components/design-export.mjs';
+import {definitionList,labeledMeter} from '../packages/cryo-html-components/extra-widgets.mjs';
+import {iconSVG} from '../packages/cryo-svg-engine/index.mjs';
+test('phase 032: relative lines, implicit commands, close and multiple subpaths',()=>{const d=parsePathData('M10 10 l20 0 0 20 h-20 z M50 50 V70');assert.equal(d.layers.length,2);assert.deepEqual(d.layers[0].points.at(-1),[10,10]);assert.deepEqual(d.layers[1].points.at(-1),[50,70]);});
+test('phase 032: quadratic and smooth cubic conversion',()=>{const d=parsePathData('M10 20 Q20 30 30 20 T50 20 C60 30 70 30 80 20 S100 10 110 20');const p=d.layers[0].points;assert.equal(p.length,13);assert.deepEqual(p[6],[50,20]);assert.deepEqual(p[10],[90,10]);});
+test('phase 036: invalid syntax, arcs, injection, bounds and limits',()=>{for(const s of ['L1 2','M0 0 A1 1 0 0 0 2 2','M0 0 L321 5','M0 0 L1','M0,,0 L2 2','M0 0 L1e999 2','M0 0 <script>','M0 0'])assert.throws(()=>parsePathData(s));assert.throws(()=>importSafeSVG('<!DOCTYPE svg>'));assert.throws(()=>importSafeSVG('<svg>&entity;</svg>'));});
+test('phase 032: symmetric and aligned tangents',()=>{const l=defaultLayer(),s=smoothAnchor(l,3,'symmetric');assert.deepEqual(s.points[4],[200,10]);const t=smoothAnchor({...l,points:l.points.map((p,i)=>i===4?[180,100]:p)},3,'aligned');assert.ok(Math.abs(Math.hypot(t.points[4][0]-160,t.points[4][1]-100)-20)<1e-8);assert.throws(()=>smoothAnchor({...l,locked:true},3));});
+test('phase 033: exact rectangle Boolean area identities and edge cases',()=>{const a={x:0,y:0,width:100,height:100},b={x:50,y:50,width:100,height:100};for(const [op,area] of Object.entries({union:17500,intersection:2500,difference:7500,xor:15000}))assert.equal(rectangleArea(rectangleBoolean(a,b,op)),area);assert.equal(rectangleArea(rectangleBoolean(a,a,'xor')),0);assert.equal(rectangleArea(rectangleBoolean(a,{...b,x:100},'intersection')),0);assert.throws(()=>rectangleBoolean(a,{...b,width:-1}));});
+test('phase 050: design-system ZIP manifest and validated CSS',()=>{const t=defaultTokens(),v=defaultDocument(),f=designSystemFiles(t,v);assert.deepEqual(JSON.parse(f['manifest.json']).files,Object.keys(f));assert.match(f['tokens.css'],/--radius: 12px/);assert.match(f['index.html'],/tokens.css/);assert.equal(new DataView(designSystemZIP(t,v).buffer).getUint32(0,true),0x04034b50);assert.throws(()=>designSystemFiles({...t,accent:'bad'},v));});
+const fake={createElement:tag=>({tag,children:[],append(...x){this.children.push(...x);}})};
+test('phase 049: semantic definitions and native meter',()=>{const d=definitionList(fake,[['<script>','data']]);assert.equal(d.tag,'dl');assert.equal(d.children[0].textContent,'<script>');const m=labeledMeter(fake,'Usage',75);assert.equal(m.children[0].tag,'meter');assert.equal(m.children[0].value,75);assert.throws(()=>labeledMeter(fake,'x',101));});
+test('phase 039: supported icon inventory exports labeled shapes',()=>{for(const shape of ['circle','diamond','wave'])assert.match(iconSVG({shape,label:'Inventory'}),/<title>Inventory<\/title>/);assert.throws(()=>iconSVG({shape:'unknown'}));});
