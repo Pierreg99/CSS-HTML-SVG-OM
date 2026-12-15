@@ -243,6 +243,16 @@ try{
    const colors=await page.locator('#add-page').evaluate(e=>{const s=getComputedStyle(e);return {background:s.backgroundColor,color:s.color};});assert.equal(colors.background,'rgb(20, 43, 64)');assert.equal(colors.color,'rgb(237, 247, 255)');
    await page.locator('#add-page').focus();await page.keyboard.press('Tab');await page.keyboard.press('Shift+Tab');assert.notEqual(await page.locator('#add-page').evaluate(e=>getComputedStyle(e).outlineStyle),'none');console.log('PASS browser phase 029 '+name);console.log('PASS browser phase 096 '+name);
    item.audits.workspace=await audit(page);await capture(page,name+'-workspace');
+   await page.goto(root+'/studio/geometry-lab.html');
+   await page.locator('#parse-path').click();assert.equal((await page.locator('#svg-output').inputValue()).match(/ C /g).length,2);
+   await page.locator('#smooth').click();assert.match(await page.locator('#path-status').textContent(),/1 path layers/);
+   await page.locator('#svg-input').fill('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><path d="M 10 10 L 20 20" fill="none" stroke="#48dcff"/></svg>');
+   await page.locator('#import-svg').click();assert.match(await page.locator('#svg-output').inputValue(),/M 10 10 C/);
+   const safe=await page.locator('#svg-output').inputValue();await page.locator('#svg-input').fill('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><script>bad</script></svg>');
+   await page.locator('#import-svg').click();assert.equal(await page.locator('#svg-output').inputValue(),safe);assert.match(await page.locator('#path-status').textContent(),/Only path/);
+   await page.locator('#operation').selectOption('intersection');await page.locator('#calculate').click();assert.match(await page.locator('#rect-status').textContent(),/Area: 5600/);
+   const designDownload=page.waitForEvent('download');await page.locator('#export-zip').click();assert.equal((await designDownload).suggestedFilename(),'cryo-design-system.zip');
+   item.audits.geometry=await audit(page);await capture(page,name+'-geometry');
    assert.deepEqual(item.errors,[]);
    for(const [surface,result] of Object.entries(item.audits))assert.deepEqual(result.violations.filter(v=>['serious','critical'].includes(v.impact)),[],name+' '+surface+' serious/critical findings');
    // Touch-capable emulation; physical devices require separate review.

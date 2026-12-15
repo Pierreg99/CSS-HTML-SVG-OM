@@ -132,3 +132,11 @@ DE: Separater Ziehgriff, Seitenduplikation mit Animationsspuren und Verbinden ge
 PR #9 and main passed 168 tests and three browser engines. Native drag grips, archive CRC, concurrent IndexedDB and animation integration verified. [Phase evidence](.cryo/missions/phase-audit-v8-quality.md) · [Workshop DE/EN](masterclass/workspace-v8.md). New layer, icon, clipboard and touch-emulation checks await candidate CI.
 
 DE: Firefox-Reparatur am PR und Main bestätigt. Neue gezielte Kaskaden-, Icon-, Zwischenablage- und Touch-Emulationsprüfungen; reale Geräteabnahme bleibt offen.
+
+## Safe SVG & Geometry Lab / Sichere SVG-Geometrie
+
+[![Safe Geometry Lab](assets/banners/geometry-lab.svg)](studio/geometry-lab.html)
+
+Restricted SVG import and path normalization, aligned/symmetric tangents, exact axis-aligned rectangle Boolean operations, native meter/definition list, and a standalone design-system ZIP. / Begrenzter SVG-Import, kubische Pfadnormalisierung, Tangentenglättung, exakte achsenparallele Rechteckoperationen, native Komponenten und Design-System-ZIP.
+
+[Workshop DE/EN](masterclass/geometry-lab.md) · [Tests](tests/safe-geometry.test.mjs) · [Evidence checkpoint](.cryo/missions/phase-audit-geometry-v9.md). This is not a general SVG importer or arbitrary curved Boolean engine. Current candidate CI remains a separate gate.
