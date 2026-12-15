@@ -46,3 +46,11 @@ EN: Drag the grip next to a component rather than its selection button; use the 
 DE: Ziehe den Griff neben der Komponente statt der Auswahl-Schaltfläche; nutze per Tastatur die vorhandenen Verschiebeschaltflächen. Dupliziere die aktive Seite mit eindeutigem Slug und prüfe Komponentenbaum und Animationsspuren; Änderungen der Kopie verändern das Original nicht. Trenne einen Pfad, kehre die Kontrollpunktreihenfolge der zweiten Ebene im JSON um und nutze die gegenläufige Verbindung. Der ursprüngliche Firefox-Fehler ist ein Timeout beim ersten Drag-Zustandscheck; neue Tests müssen ohne Überspringen dieser Prüfung bestehen. HTTP-Tests prüfen lokalen Server, CSP, Methoden und zugelassene Routen.
 
 [Recovery evidence](../.cryo/missions/phase-audit-v8-recovery.md).
+
+## Quality gates / Qualitätsprüfungen
+
+EN: Verify the CSS cascade by adding a conflicting base-layer rule; the component layer must win. Load each of the seven icon SVGs and inspect its title, dimensions and successful decode. Copy generated HTML with the Studio copy button and compare the actual clipboard in Chromium. In a touch-capable emulated viewport, tap a card and move it to root; verify no horizontal overflow and a 44px control height. These checks do not substitute for physical-device testing or manual accessibility review. The previous Firefox recovery passed on both the PR and main; new candidate CI remains separate.
+
+DE: Prüfe die CSS-Kaskade mit einer konkurrierenden Base-Layer-Regel; die Komponentenebene muss Vorrang haben. Lade alle sieben SVG-Icons und prüfe Titel, Abmessungen und Dekodierung. Kopiere erzeugtes HTML und vergleiche die echte Chromium-Zwischenablage. Tippe in einer Touch-Emulation eine Karte an und verschiebe sie auf die Hauptebene; prüfe horizontalen Überlauf und 44px Bedienhöhe. Dies ersetzt weder physische Geräte noch manuelle Barrierefreiheitsprüfung. Die Firefox-Reparatur ist am PR und Main bestätigt; die neue CI bleibt separat.
+
+[Quality evidence](../.cryo/missions/phase-audit-v8-quality.md).

@@ -124,3 +124,11 @@ DE: Verifizierter Ausgangsstand mit 165 Tests und 63 begrenzten funktionalen Pha
 Observed 0563a218: 166 tests passed; four new phase checks passed across three engines; Chromium/WebKit integration passed, Firefox drag/drop timed out. Recovery candidate separates drag grips from selection buttons, adds page duplication and reverse-oriented path joining. [Evidence ledger](.cryo/missions/phase-audit-v8-recovery.md) · [Workshop DE/EN](masterclass/workspace-v8.md). New CI pending.
 
 DE: Separater Ziehgriff, Seitenduplikation mit Animationsspuren und Verbinden gegenläufiger Pfade. Firefox-Abnahme des neuen Stands ausstehend; der ursprüngliche Fehler bleibt dokumentiert.
+
+### Workspace v8 — verified recovery and quality gates
+
+[![Workspace v8](assets/banners/workspace-v8.svg)](studio/workspace.html)
+
+PR #9 and main passed 168 tests and three browser engines. Native drag grips, archive CRC, concurrent IndexedDB and animation integration verified. [Phase evidence](.cryo/missions/phase-audit-v8-quality.md) · [Workshop DE/EN](masterclass/workspace-v8.md). New layer, icon, clipboard and touch-emulation checks await candidate CI.
+
+DE: Firefox-Reparatur am PR und Main bestätigt. Neue gezielte Kaskaden-, Icon-, Zwischenablage- und Touch-Emulationsprüfungen; reale Geräteabnahme bleibt offen.
