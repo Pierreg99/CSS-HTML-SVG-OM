@@ -1,0 +1,9 @@
+# Advanced geometry and SDK / Erweiterte Geometrie und SDK
+
+[Studio](../studio/geometry-advanced.html) · [Arc and affine engine](../packages/cryo-svg-engine/arc-transform.mjs) · [Paint importer](../packages/cryo-svg-engine/paint-import.mjs) · [Polygon clipping](../packages/cryo-svg-engine/polygon-boolean.mjs) · [Design SDK](../packages/cryo-html-components/design-sdk.mjs)
+
+EN: Start the local server with npm start. Import the sample semicircle with a translated group, inspect the cubic commands, and change fill to a six-digit hex color. Try a URL fill or an event attribute; the previous result must remain intact. Compare four Boolean operations on closed convex paths. Try a circular arc path and vary flattening tolerance. Export a stroke design SDK ZIP; the SDK supports validated snapshots, CSS, contrast and ZIP.
+
+DE: Lokalen Server mit npm start starten. Beispielhalbkreis mit verschobener Gruppe importieren, kubische Befehle prüfen und Füllfarbe ändern (sechsstelliger Hexwert). URL-Füllung oder Ereignisattribut testen; das bisherige Ergebnis muss erhalten bleiben. Vier boolesche Operationen an geschlossenen konvexen Pfaden vergleichen. Kreisbogentest mit unterschiedlichen Abflachungstoleranzen durchführen. Konturbasiertes SDK-ZIP exportieren; SDK unterstützt validierte Snapshots, CSS, Kontrast und ZIP.
+
+Limits: arcs are cubic approximations (separated flags), fixed viewBox 0 0 320 200, transforms are baked into points but do not scale stroke width, no external references, stylesheets or general SVG fidelity. Fill is solid hex or none; compound fill rules are retained. Polygon Boolean accepts convex polygons only; curve clipping is approximate, not an exact Bézier Boolean engine. ZIP from this SDK preserves stroke geometry, not painted SVG semantics. Manual accessibility and release gates remain open.

@@ -140,3 +140,27 @@ DE: Firefox-Reparatur am PR und Main bestätigt. Neue gezielte Kaskaden-, Icon-,
 Restricted SVG import and path normalization, aligned/symmetric tangents, exact axis-aligned rectangle Boolean operations, native meter/definition list, and a standalone design-system ZIP. / Begrenzter SVG-Import, kubische Pfadnormalisierung, Tangentenglättung, exakte achsenparallele Rechteckoperationen, native Komponenten und Design-System-ZIP.
 
 [Workshop DE/EN](masterclass/geometry-lab.md) · [Tests](tests/safe-geometry.test.mjs) · [Evidence checkpoint](.cryo/missions/phase-audit-geometry-v9.md). This is not a general SVG importer or arbitrary curved Boolean engine. Current candidate CI remains a separate gate.
+
+## Advanced SVG geometry / Erweiterte SVG-Geometrie
+
+[![Advanced geometry](assets/banners/geometry-lab.svg)](studio/geometry-advanced.html)
+
+Arc-to-cubic approximation, bounded affine transforms, solid fill and compound fill rules, convex polygon Boolean operations and approximate closed convex Bézier clipping. Versioned [design SDK](packages/cryo-html-components/design-sdk.mjs) wraps validated token/vector snapshots and existing ZIP export without duplicating website or revision storage. The original strict importer remains available. [Masterclass DE/EN](masterclass/geometry-advanced.md) · [Tests](tests/advanced-geometry.test.mjs) · [Evidence](.cryo/missions/phase-audit-advanced-geometry.md). No general SVG fidelity or exact arbitrary curved Boolean clipping is claimed.
+
+## Geometry v11 / Paint SDK v2
+
+[![Paint & Geometry v11](assets/banners/geometry-lab.svg)](studio/geometry-v11.html)
+
+Simple nonconvex polygon Boolean operations via bounded triangulation; approximate transverse Bézier intersections; local linear gradients, per-path affine matrices, stroke and opacity attributes; versioned painted SDK ZIP retaining all supported paint data. / Nichtkonvexe Polygonoperationen, approximative Kurvenschnittpunkte, lokale Farbverläufe und Paint-SDK-ZIP. [Masterclass DE/EN](masterclass/geometry-v11.md) · [Tests](tests/geometry-v11.test.mjs) · [Evidence](.cryo/missions/phase-audit-geometry-v11.md). No exact arbitrary curve clipping or general SVG fidelity claimed.
+
+## Geometry & Paint v12 / Geometrie und Paint v12
+
+[![Geometry v12](assets/banners/geometry-lab.svg)](studio/geometry-v12.html)
+
+Polygon regions with holes, numeric curve-line tangency and refined transverse cubic intersections, radial gradients with affine transforms, SVG stroke style validation and versioned SDK v3 with migration from v2. / Polygonregionen mit Innenringen, numerische Kurvenkontakte, radiale Verläufe, Konturparameter und SDK-Migration. [Masterclass DE/EN](masterclass/geometry-v12.md) · [Tests](tests/geometry-v12.test.mjs) · [Evidence](.cryo/missions/phase-audit-geometry-v12.md). No certified general curve or topology engine claimed.
+
+## Geometry & Paint v13 / Geometrie und Paint v13
+
+[![Geometry v13](assets/banners/geometry-v13.svg)](studio/geometry-v13.html)
+
+Bounded nonlinear curve contact detection, equal/reversed and collinear overlap intervals, independent open-polyline stroke mesh, outer/hole boundary reconstruction, local clip paths and user-space masks, SDK v4 migration and paint export. / Numerische Kurvenkontakte, begrenzte Überlappungen, Polylinien-Tessellation, Randrekonstruktion, lokale Masken und Clip-Pfade. [Masterclass DE/EN](masterclass/geometry-v13.md) · [Tests](tests/geometry-v13.test.mjs) · [Evidence](.cryo/missions/phase-audit-geometry-v13.md). Not a certified general geometry or SVG engine.
